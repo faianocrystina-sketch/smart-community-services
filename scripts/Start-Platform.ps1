@@ -35,7 +35,7 @@ try {
             $response = Invoke-RestMethod -Uri "$baseUrl/api/v1/health" -TimeoutSec 5
             if ($response.status -eq 'UP') {
                 Write-Host "平台已就绪：$baseUrl"
-                Write-Host '演示账号：admin / staff / resident / resident2，密码 Community123!'
+                Write-Host '演示账号：admin / staff / staff2 / finance / resident / resident2，密码 Community123!'
                 return
             }
         } catch { }

@@ -1,0 +1,472 @@
+{
+    "schemaVersion":  1,
+    "stage":  "v1.3.0",
+    "collectedAt":  "2026-09-06T20:44:00.2862566+08:00",
+    "source":  "Latest retained Surefire TEST-*.xml files; reports may originate from different invocations.",
+    "collector":  "scripts/Collect-TestEvidence.ps1",
+    "gitRevisionAtCollection":  "2cf309be8f158daaf82bf4d539ceeae5d5f91ef9",
+    "workingTreeHasChanges":  true,
+    "summary":  {
+                    "suites":  11,
+                    "tests":  69,
+                    "passed":  69,
+                    "failures":  0,
+                    "errors":  0,
+                    "skipped":  0,
+                    "summedSuiteDurationSeconds":  128.414,
+                    "status":  "ALL_RECORDED_TESTS_PASSED"
+                },
+    "environments":  [
+                         {
+                             "os.name":  "Windows 11",
+                             "os.arch":  "amd64",
+                             "java.version":  "21.0.12.1",
+                             "os.version":  "10.0"
+                         }
+                     ],
+    "suites":  [
+                   {
+                       "name":  "com.community.assistant.AssistantIntegrationTest",
+                       "tests":  11,
+                       "passed":  11,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "durationSeconds":  36.97,
+                       "reportFile":  "TEST-com.community.assistant.AssistantIntegrationTest.xml",
+                       "reportModifiedAtUtc":  "2026-09-06T12:40:11.7061810Z",
+                       "reportSha256":  "b8d413a88d49e0b60b4778d76194aabc5699359fae8cb318cc98c8b60f21b1d5",
+                       "cases":  [
+                                     {
+                                         "name":  "conversationsAskForMissingDetailsAndConfirmationIsAtomic",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "weeklyReportMetricsHaveFrozenSourceRowsAndPublishedReportsCannotBeOverwritten",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "activeConversationsAndExpiredJobOwnersCannotOverrideNewWork",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "expiredAndUnknownActionDraftsNeverWrite",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "billExplanationUsesAuthorizedServiceAndDisputeNeedsConfirmation",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "reservationUsesRealSlotsAndRechecksCapacity",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "hybridIndexFiltersWithdrawnAndOutdatedVersions",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "malformedModelParametersCannotBecomeValidBusinessActions",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "imageConsentAndOwnershipAreEnforcedBeforeProviderCall",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "historicFinancialRepliesAndDraftsLoseAccessAfterRevocation",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "providerFailureIsLabelledFallbackAndAuditIsPrivate",
+                                         "status":  "PASSED"
+                                     }
+                                 ]
+                   },
+                   {
+                       "name":  "com.community.assistant.IntentParserTest",
+                       "tests":  5,
+                       "passed":  5,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "durationSeconds":  0.019,
+                       "reportFile":  "TEST-com.community.assistant.IntentParserTest.xml",
+                       "reportModifiedAtUtc":  "2026-09-06T12:40:11.7313697Z",
+                       "reportSha256":  "a3e9785a3d403680e318e5db57971756f3f55228edb08c12843e0dcc8f7d98a4",
+                       "cases":  [
+                                     {
+                                         "name":  "howToQuestionsDoNotStartBusinessDrafts",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "explicitPastWeekAndInvalidTimesStayVisibleForValidation",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "followupKeepsPriorDateAndChangesPeople",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "relativeWeekdaysAreGroundedToShanghaiCalendar",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "explicitLocationIsKeptForRepairFollowup",
+                                         "status":  "PASSED"
+                                     }
+                                 ]
+                   },
+                   {
+                       "name":  "com.community.assistant.ModelGatewayTest",
+                       "tests":  4,
+                       "passed":  4,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "durationSeconds":  1.427,
+                       "reportFile":  "TEST-com.community.assistant.ModelGatewayTest.xml",
+                       "reportModifiedAtUtc":  "2026-09-06T12:40:13.0645743Z",
+                       "reportSha256":  "10d29618eab92b07aa1cdaf19099da03796869aa8997544c051c2dd502894e05",
+                       "cases":  [
+                                     {
+                                         "name":  "missingKeyDoesNotContactProvider",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "unsupportedResponseFormatRetriesButStillValidatesJson",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "timeoutReturnsExplicitFallback",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "arraysAndMalformedJsonAreNotStructuredActions",
+                                         "status":  "PASSED"
+                                     }
+                                 ]
+                   },
+                   {
+                       "name":  "com.community.billing.HouseholdBillingIntegrationTest",
+                       "tests":  10,
+                       "passed":  10,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "durationSeconds":  23.712,
+                       "reportFile":  "TEST-com.community.billing.HouseholdBillingIntegrationTest.xml",
+                       "reportModifiedAtUtc":  "2026-09-06T12:40:36.8080030Z",
+                       "reportSha256":  "2ce531e4e2e2caa7cb1ab81038cb83509152feac5183cf7cbc77b485434ec581",
+                       "cases":  [
+                                     {
+                                         "name":  "concurrentSameBatchPublicationReturnsTheCommittedBillOnce",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "concurrentDifferentReceiptsCannotOverpayBill",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "permissionsAndHouseOwnershipAreCheckedByBackend",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "adjustmentAndReceiptReviewSerializeWithoutChangingOriginalAmount",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "billComparisonUsesDatabaseAmountsAndIncludesAdjustments",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "offlineReceiptReviewIsSeparatedIdempotentAndReversalPreservesHistory",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "disputesBlockFinancialChangesAndOriginalItemsRemainImmutable",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "invitationsNeedReviewAndBillPermissionExpiresImmediately",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "competingLegacyAndHouseholdApplicationsKeepOnePendingRequest",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "previewUsesExactDecimalsRejectsChangedRulesAndPreventsDuplicatePublication",
+                                         "status":  "PASSED"
+                                     }
+                                 ]
+                   },
+                   {
+                       "name":  "com.community.CommunityIntegrationTest",
+                       "tests":  8,
+                       "passed":  8,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "durationSeconds":  20.06,
+                       "reportFile":  "TEST-com.community.CommunityIntegrationTest.xml",
+                       "reportModifiedAtUtc":  "2026-09-06T12:40:56.8569817Z",
+                       "reportSha256":  "8d0d7bcd2fb752a6f0c9d0ca9571af596fa16baf896a7e70efca4f5b2e9748ce",
+                       "cases":  [
+                                     {
+                                         "name":  "chineseFulltextAndOfflineFallbackAreRealDatabaseQueries",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "capacityOneAllowsOnlyOneConcurrentRegistration",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "repairLifecycleRejectsIllegalTransitionsAndDuplicateRating",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "loginCsrfAndResidentIsolation",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "automaticAssignmentUsesWorkloadAndManualAssignmentWinsRace",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "automaticAssignmentFailureDoesNotRollBackResidentSubmission",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "newResidentCanApplyAfterRejectionAndNeedsVerification",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "concurrentBindingSubmissionsCreateOnlyOnePendingApplication",
+                                         "status":  "PASSED"
+                                     }
+                                 ]
+                   },
+                   {
+                       "name":  "com.community.knowledge.ModelClientTest",
+                       "tests":  7,
+                       "passed":  7,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "durationSeconds":  0.159,
+                       "reportFile":  "TEST-com.community.knowledge.ModelClientTest.xml",
+                       "reportModifiedAtUtc":  "2026-09-06T12:40:57.0031688Z",
+                       "reportSha256":  "6b784531e411906e6edea685aea82a7d090ee734763c59120e124760cd236c06",
+                       "cases":  [
+                                     {
+                                         "name":  "validAnswerRetainsCitationAndNoToolsAreSent",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "missingCredentialsDoNotCallProvider",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "requestTimeoutFallsBack",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "httpFailureFallsBack",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "unknownCitationFallsBack",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "uncitedAnswerFallsBack",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "mixedMalformedOrCompositeCitationsAreRejected",
+                                         "status":  "PASSED"
+                                     }
+                                 ]
+                   },
+                   {
+                       "name":  "com.community.KnowledgeRetrievalIntegrationTest",
+                       "tests":  7,
+                       "passed":  7,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "durationSeconds":  21.748,
+                       "reportFile":  "TEST-com.community.KnowledgeRetrievalIntegrationTest.xml",
+                       "reportModifiedAtUtc":  "2026-09-06T12:41:18.7683531Z",
+                       "reportSha256":  "c87fb2c908152188c2529f66a26ea23b1445e0f8b9d59d33a4f855639471b64a",
+                       "cases":  [
+                                     {
+                                         "name":  "semanticHitUsesActualMatchedChunkAndRejectsForgedChunkPayload",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "lostVectorIndexCanBeResetWithoutRepeatedlyErasingProgress",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "pendingIndexIsBoundedResumesAfterFailureAndSkipsWithdrawnVersion",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "privateRepairSimilarityRequiresExplicitConsentAndNeverWritesKnowledgeIndex",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "fulltextHitAfterEightThousandCharactersIsPreservedInFallbackAndEvidence",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "disabledIndexDoesNotRegisterAJobOrCallAnyProvider",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "configuredAlertWindowAndThresholdArePreservedInEvidence",
+                                         "status":  "PASSED"
+                                     }
+                                 ]
+                   },
+                   {
+                       "name":  "com.community.OperationsIntegrationTest",
+                       "tests":  9,
+                       "passed":  9,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "durationSeconds":  24.299,
+                       "reportFile":  "TEST-com.community.OperationsIntegrationTest.xml",
+                       "reportModifiedAtUtc":  "2026-09-06T12:41:43.0817753Z",
+                       "reportSha256":  "2424759461cf014352ffe41375a6989ea665d1b9bb6a13bd6d06fdefffd45c00",
+                       "cases":  [
+                                     {
+                                         "name":  "complaintRecordsArePrivateAndFollowupOnlyOnce",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "inspectionCycleAndAbnormalSubmissionAreIdempotentAndRecheckIsReal",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "twentyResidentsCompeteForOneSlotAndReleaseIsIdempotent",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "checkinIsIdempotentAndDoesNotReleaseCapacity",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "dutyFiltersAssignmentAndAlertsKeepEvidenceAndCloseResult",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "pauseNeedsReasonAndCannotHideStateChanges",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "multipleSlotsRollbackAndWaitlistExpiresOnceThenPromotesNext",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "sharedIncidentDoesNotExposeOtherResidentPrivateDescription",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "publishedActivityUsesSameCalendarAndClosureNotifiesOnlyOnce",
+                                         "status":  "PASSED"
+                                     }
+                                 ]
+                   },
+                   {
+                       "name":  "com.community.repair.AttachmentValidationTest",
+                       "tests":  2,
+                       "passed":  2,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "durationSeconds":  0.01,
+                       "reportFile":  "TEST-com.community.repair.AttachmentValidationTest.xml",
+                       "reportModifiedAtUtc":  "2026-09-06T12:41:43.0897802Z",
+                       "reportSha256":  "40224228dec4b0e30a4c5ae51d87f66acf8a04f645cda0037b66b90e13a678d6",
+                       "cases":  [
+                                     {
+                                         "name":  "rejectsForgedWebpHeader",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "acceptsDecodedImagesAndRejectsRenamedText",
+                                         "status":  "PASSED"
+                                     }
+                                 ]
+                   },
+                   {
+                       "name":  "com.community.repair.DispatchPolicyTest",
+                       "tests":  3,
+                       "passed":  3,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "durationSeconds":  0.004,
+                       "reportFile":  "TEST-com.community.repair.DispatchPolicyTest.xml",
+                       "reportModifiedAtUtc":  "2026-09-06T12:41:43.0967209Z",
+                       "reportSha256":  "5530c588c2be65168947a2fe1ff58c4bd1152a921fe972a17bcbbdcef16ae3f5",
+                       "cases":  [
+                                     {
+                                         "name":  "defaultRanksOpenOrdersThenIdRegardlessOfInputOrder",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "alternateStrategyUsesProcessingThenOpenThenId",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "invalidConfigurationFailsInsteadOfSilentlyChangingPolicy",
+                                         "status":  "PASSED"
+                                     }
+                                 ]
+                   },
+                   {
+                       "name":  "com.community.repair.RepairClassifierTest",
+                       "tests":  3,
+                       "passed":  3,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "durationSeconds":  0.006,
+                       "reportFile":  "TEST-com.community.repair.RepairClassifierTest.xml",
+                       "reportModifiedAtUtc":  "2026-09-06T12:41:43.1032955Z",
+                       "reportSha256":  "56d54e3dfaedc9416bd5bdb71f02d08f9b9306853403a1bf0064c77b145ac93a",
+                       "cases":  [
+                                     {
+                                         "name":  "uniqueCategoryCountsDistinctKeywords",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "tiedOrUnknownCategoriesRequireManualDispatch",
+                                         "status":  "PASSED"
+                                     },
+                                     {
+                                         "name":  "otherIsAnExplicitCategory",
+                                         "status":  "PASSED"
+                                     }
+                                 ]
+                   }
+               ],
+    "limitations":  [
+                        "Collects existing XML only; it does not run tests or prove a new Maven verify succeeded.",
+                        "Summed suite duration is not full-build wall time or a performance benchmark.",
+                        "Provider stubs and injected embeddings do not establish real model capability or accuracy.",
+                        "No passwords, API keys, full JVM properties, prompts or request logs are exported."
+                    ],
+    "build":  {
+                  "logFile":  "v13-final-verify.log",
+                  "buildSuccess":  true,
+                  "summaryMatchesCollectedReports":  true,
+                  "testSummary":  "Tests run: 69, Failures: 0, Errors: 0, Skipped: 0",
+                  "logSha256":  "9dd551f3a7c18a3d1d16011472c6531f7134e416c95359edf6c4269dbc1b414e"
+              }
+}

@@ -1,0 +1,76 @@
+{
+  "collectedAt": "2026-09-06T20:45:34.5828941+08:00",
+  "stage": "v1.3.0",
+  "backup": {
+    "directory": "backups/20260906-202514-426",
+    "createdAt": "2026-09-06T20:25:20.9506098+08:00",
+    "gitRevision": "c4e43dc9b8cc1a23a5edd00ba0dbfe8d41e2068f",
+    "database": "community",
+    "applicationWritesPaused": true,
+    "databaseBytes": 28820,
+    "databaseSha256": "6ac56093d2f889d448401c9cff988d8ff0b751bc2280ccc32f14862f1945d59a",
+    "uploadFiles": 1
+  },
+  "upgrade": {
+    "project": "smart-community-services",
+    "schema": "community",
+    "fromVersion": 1,
+    "toVersion": 7,
+    "appliedMigrations": 6,
+    "sourceLog": ".tools/v13-start.log and docker compose logs --no-color backend",
+    "lines": [
+      "backend-1  | 2026-09-06T20:29:00.031+08:00  INFO 1 --- [community-services] [           main] com.community.CommunityApplication       : Starting CommunityApplication v1.3.0 using Java 21.0.12 with PID 1 (/app/app.jar started by ? in /app)",
+      "backend-1  | 2026-09-06T20:29:03.121+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `community`: 1",
+      "backend-1  | 2026-09-06T20:29:03.167+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `community` to version \"2 - household billing\"",
+      "backend-1  | 2026-09-06T20:29:04.109+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `community` to version \"3 - operations reservations\"",
+      "backend-1  | 2026-09-06T20:29:05.536+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `community` to version \"4 - intelligent services\"",
+      "backend-1  | 2026-09-06T20:29:06.306+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `community` to version \"5 - assistant session lease\"",
+      "backend-1  | 2026-09-06T20:29:06.831+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `community` to version \"6 - background job lease\"",
+      "backend-1  | 2026-09-06T20:29:06.894+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema `community`, now at version v6 (execution time 00:03.595s)",
+      "backend-1  | 2026-09-06T20:29:08.363+08:00  INFO 1 --- [community-services] [           main] com.community.CommunityApplication       : Started CommunityApplication in 9.426 seconds (process running for 11.065)",
+      "backend-1  | 2026-09-06T20:41:00.631+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `community`: 6",
+      "backend-1  | 2026-09-06T20:41:00.656+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `community` to version \"7 - knowledge rebuild requests\"",
+      "backend-1  | 2026-09-06T20:41:00.908+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema `community`, now at version v7 (execution time 00:00.227s)",
+      "backend-1  | 2026-09-06T20:41:02.306+08:00  INFO 1 --- [community-services] [           main] com.community.CommunityApplication       : Started CommunityApplication in 6.469 seconds (process running for 8.3)"
+    ],
+    "steps": [
+      {
+        "fromVersion": 1,
+        "toVersion": 6,
+        "appliedMigrations": 5,
+        "lines": [
+          "backend-1  | 2026-09-06T20:29:00.031+08:00  INFO 1 --- [community-services] [           main] com.community.CommunityApplication       : Starting CommunityApplication v1.3.0 using Java 21.0.12 with PID 1 (/app/app.jar started by ? in /app)",
+          "backend-1  | 2026-09-06T20:29:03.121+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `community`: 1",
+          "backend-1  | 2026-09-06T20:29:03.167+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `community` to version \"2 - household billing\"",
+          "backend-1  | 2026-09-06T20:29:04.109+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `community` to version \"3 - operations reservations\"",
+          "backend-1  | 2026-09-06T20:29:05.536+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `community` to version \"4 - intelligent services\"",
+          "backend-1  | 2026-09-06T20:29:06.306+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `community` to version \"5 - assistant session lease\"",
+          "backend-1  | 2026-09-06T20:29:06.831+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `community` to version \"6 - background job lease\"",
+          "backend-1  | 2026-09-06T20:29:06.894+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema `community`, now at version v6 (execution time 00:03.595s)",
+          "backend-1  | 2026-09-06T20:29:08.363+08:00  INFO 1 --- [community-services] [           main] com.community.CommunityApplication       : Started CommunityApplication in 9.426 seconds (process running for 11.065)"
+        ]
+      },
+      {
+        "fromVersion": 6,
+        "toVersion": 7,
+        "appliedMigrations": 1,
+        "lines": [
+          "backend-1  | 2026-09-06T20:41:00.631+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `community`: 6",
+          "backend-1  | 2026-09-06T20:41:00.656+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `community` to version \"7 - knowledge rebuild requests\"",
+          "backend-1  | 2026-09-06T20:41:00.908+08:00  INFO 1 --- [community-services] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema `community`, now at version v7 (execution time 00:00.227s)",
+          "backend-1  | 2026-09-06T20:41:02.306+08:00  INFO 1 --- [community-services] [           main] com.community.CommunityApplication       : Started CommunityApplication in 6.469 seconds (process running for 8.3)"
+        ]
+      }
+    ]
+  },
+  "health": {
+    "url": "http://localhost:8088/api/v1/health",
+    "response": {
+      "status": "UP"
+    }
+  },
+  "limitations": [
+    "Backup creation and upgrade verification do not by themselves prove independent v1.3 restore succeeded.",
+    "No user rows, credentials, prompts or upload content are copied into this evidence."
+  ]
+}

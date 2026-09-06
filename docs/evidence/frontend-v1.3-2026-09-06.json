@@ -1,0 +1,127 @@
+{
+  "version": "1.3.0",
+  "generatedAt": "2026-09-06T20:46:33.235538+08:00",
+  "commit": "74fa92467896f0d1aa9073120666153d2b245a80",
+  "baseUrl": "http://localhost:8088",
+  "scope": "二期前六周前端与真实Docker业务联调",
+  "unit": {
+    "passed": 20,
+    "failed": 0,
+    "total": 20,
+    "success": true,
+    "rawReport": "output/acceptance/frontend-vitest-v1.3.json"
+  },
+  "browser": {
+    "stats": {
+      "startTime": "2026-09-06T12:45:33.534Z",
+      "duration": 19972.537,
+      "expected": 10,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "resident 二期业务入口加载且无脚本错误",
+        "ok": true,
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "admin 二期业务入口加载且无脚本错误",
+        "ok": true,
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "finance 二期业务入口加载且无脚本错误",
+        "ok": true,
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "管理员可从界面录入设施并查看真实履历",
+        "ok": true,
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "居民从真实资源日历预约后可取消",
+        "ok": true,
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "助手草稿需要用户确认才生成报修，结果包含真实单号",
+        "ok": true,
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "手机端家庭、资源与助手界面没有横向溢出",
+        "ok": true,
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "线下收款经另一位财务人员复核后余额更新",
+        "ok": true,
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "巡检界面提交异常图片后保留关联报修",
+        "ok": true,
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "账单助手展示真实逐项差额并经确认提交异议",
+        "ok": true,
+        "results": [
+          "passed"
+        ]
+      }
+    ],
+    "rawReport": "output/playwright/v2-results.json"
+  },
+  "sourceValidation": {
+    "command": "npm --prefix frontend run build",
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "note": "Prettier格式化后已执行并通过，构建命令包含vue-tsc --noEmit。"
+  },
+  "screenshots": [
+    "output/playwright/v2-admin-desktop.png",
+    "output/playwright/v2-resident-desktop.png",
+    "output/playwright/v2-finance-desktop.png",
+    "output/playwright/v2-assistant-mobile.png",
+    "output/playwright/v2-assistant-bill-mobile.png"
+  ],
+  "verifiedFlows": [
+    "三角色二期入口",
+    "设施台账录入与履历",
+    "真实预约与取消",
+    "助手草稿确认后真实报修",
+    "390px居民手机页面",
+    "线下登记与另一人员独立复核、金额余额核对",
+    "异常巡检图片与关联报修",
+    "账单助手两期逐项差额及确认提交异议"
+  ],
+  "limitations": [
+    "模型调用默认关闭；此报告验证真实业务接口、知识检索与规则模式，不代表外部模型实际调用验收。"
+  ],
+  "rawReportHashes": {
+    "vitestSha256": "461f96546ba1b7a73569f4772904de27343040c0bd5a4a30be0c2998f8d2985f",
+    "playwrightSha256": "90377a6d0df35df5f1191f938b34eed3b9d0d0ccc84a50a63bc6690b25e6e8d7"
+  }
+}
