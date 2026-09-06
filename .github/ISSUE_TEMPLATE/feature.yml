@@ -1,0 +1,25 @@
+name: 课程功能任务
+description: 跟踪约定功能、验收条件和所属里程碑
+title: 'feat: '
+body:
+  - type: textarea
+    id: requirement
+    attributes:
+      label: 用户需求
+      description: 谁在什么情况下，需要完成什么操作？
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收条件
+      description: 列出可以实际验证的行为、权限及异常分支。
+    validations:
+      required: true
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: 计划里程碑
+      options: ['v0.1.0 基础与认证', 'v0.2.0 服务闭环', 'v0.3.0 内容与智能问答', 'v1.0.0 验收交付']
+    validations:
+      required: true

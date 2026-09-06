@@ -12,6 +12,7 @@
 **/playwright-report/
 output/
 uploads/
+backups/
 *.log
 .idea/
 *.iml
