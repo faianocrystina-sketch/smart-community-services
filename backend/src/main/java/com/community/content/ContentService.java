@@ -10,7 +10,8 @@ import java.util.*;
 @Service
 public class ContentService {
     private final Db db;private final Actor actor;private final Notifications notifications;
-    public ContentService(Db db,Actor actor,Notifications notifications){this.db=db;this.actor=actor;this.notifications=notifications;}
+    private final com.community.knowledge.KnowledgeCatalog knowledge;
+    public ContentService(Db db,Actor actor,Notifications notifications,com.community.knowledge.KnowledgeCatalog knowledge){this.db=db;this.actor=actor;this.notifications=notifications;this.knowledge=knowledge;}
     public List<Map<String,Object>> complaints(String q,String status) {
         var user=actor.role("ADMIN","RESIDENT");
         return db.list("SELECT c.*,u.display_name resident_name FROM complaints c JOIN users u ON u.id=c.resident_id WHERE (#{p.admin} OR c.resident_id=#{p.user}) AND (#{p.status}='' OR c.status=#{p.status}) AND (#{p.q}='' OR c.title LIKE CONCAT('%',#{p.q},'%')) ORDER BY c.id DESC LIMIT 200","admin","ADMIN".equals(user.get("role")),"user",Actor.id(user),"status",status,"q",q);
@@ -36,14 +37,17 @@ public class ContentService {
         return complaintDetail(id);
     }
     public List<Map<String,Object>> list(String type,String q,String status){
+        if(type.equals("knowledge"))return knowledge.list(q,status);
         boolean admin="ADMIN".equals(actor.current().get("role"));String table=table(type);
         return db.list("SELECT * FROM "+table+" WHERE (#{p.admin} OR status='PUBLISHED') AND (#{p.status}='' OR status=#{p.status}) AND (#{p.q}='' OR title LIKE CONCAT('%',#{p.q},'%') OR content LIKE CONCAT('%',#{p.q},'%')) ORDER BY "+(table.equals("announcements")?"pinned DESC,":"")+"id DESC LIMIT 200","admin",admin,"status",status,"q",q);
     }
     public Map<String,Object> detail(String type,long id){
+        if(type.equals("knowledge"))return knowledge.detail(id);
         boolean admin="ADMIN".equals(actor.current().get("role"));
         return Input.required(db.one("SELECT * FROM "+table(type)+" WHERE id=#{p.id} AND (#{p.admin} OR status='PUBLISHED')","id",id,"admin",admin));
     }
     @Transactional public Map<String,Object> save(String type,Long id,Map<String,Object> body){
+        if(type.equals("knowledge"))return knowledge.save(id,body);
         actor.role("ADMIN");String table=table(type),title=Input.text(body,"title",120),content=Input.text(body,"content",20000);
         String status=table.equals("announcements")?Input.choice(body,"status","DRAFT","PUBLISHED","WITHDRAWN"):Input.choice(body,"status","DRAFT","PUBLISHED");
         if(id!=null) Input.required(db.one("SELECT id FROM "+table+" WHERE id=#{p.id} FOR UPDATE","id",id));

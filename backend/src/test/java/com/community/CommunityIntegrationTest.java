@@ -30,6 +30,7 @@ class CommunityIntegrationTest {
     @Container static final MySQLContainer<?> MYSQL=new MySQLContainer<>("mysql:8.4").withDatabaseName("community_test").withUsername("test").withPassword("test").withCommand("--ngram-token-size=2","--skip-log-bin");
     @DynamicPropertySource static void database(DynamicPropertyRegistry registry){registry.add("spring.datasource.url",MYSQL::getJdbcUrl);registry.add("spring.datasource.username",MYSQL::getUsername);registry.add("spring.datasource.password",MYSQL::getPassword);registry.add("app.uploads",()->"target/test-uploads");}
     @Autowired MockMvc mvc;@Autowired Db db;@Autowired com.community.repair.AutoAssignment automatic;
+    @Autowired com.community.repair.DispatchPolicy dispatchPolicy;
     private final JsonMapper json=JsonMapper.builder().build();
     private MockHttpSession login(String name) throws Exception {
         return (MockHttpSession)mvc.perform(post("/api/v1/auth/login").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(Map.of("username",name,"password","Community123!")))).andExpect(status().isOk()).andReturn().getRequest().getSession();
@@ -99,10 +100,23 @@ class CommunityIntegrationTest {
         db.update("UPDATE users SET enabled=FALSE WHERE role='STAFF' AND id NOT IN (#{p.a},#{p.b})","a",first,"b",second);
         try{
             var body=Map.of("title","分派负载测试","description","其他咨询","location","测试位置","attachmentIds",List.of());
-            assertThat(ok(postAs(resident,"/repairs",body)).path("assigneeId").asLong()).isEqualTo(first);
+            var assigned = ok(postAs(resident,"/repairs",body));
+            assertThat(assigned.path("assigneeId").asLong()).isEqualTo(first);
+            assertThat(assigned.path("assignmentReason").asText()).contains(dispatchPolicy.header(),
+                "OTHER 技能 2 人", "通过排班/区域 2 人", "未完成 0 单、处理中 0 单", "未配置排班：兼容全天、全区域");
+            assertThat(assigned.path("history").toString()).contains(dispatchPolicy.header());
             assertThat(ok(postAs(resident,"/repairs",body)).path("assigneeId").asLong()).isEqualTo(second);
             var unmatched=ok(postAs(resident,"/repairs",Map.of("title","无人匹配测试","description","垃圾卫生清理","location","测试位置","attachmentIds",List.of())));
             assertThat(unmatched.path("status").asText()).isEqualTo("PENDING");assertThat(unmatched.path("assignmentReason").asText()).contains("暂无可用");
+            db.update("INSERT INTO staff_duty(user_id,service_area,starts_at,ends_at,enabled) VALUES(#{p.a},'*','00:00','23:59',FALSE),(#{p.b},'*','00:00','23:59',FALSE)","a",first,"b",second);
+            try {
+                var unavailable = ok(postAs(resident,"/repairs",body));
+                assertThat(unavailable.path("status").asText()).isEqualTo("PENDING");
+                assertThat(unavailable.path("assignmentReason").asText()).contains(dispatchPolicy.header(),
+                    "OTHER 技能 2 人", "通过排班/区域 0 人", "停用排班 2", "暂无可用");
+            } finally {
+                db.update("DELETE FROM staff_duty WHERE user_id IN (#{p.a},#{p.b})","a",first,"b",second);
+            }
             long repair=ok(postAs(resident,"/repairs",Map.of("title","人工自动竞争","description","问题暂未描述清楚","location","测试位置","attachmentIds",List.of()))).path("id").asLong();
             db.update("UPDATE repairs SET description='其他咨询' WHERE id=#{p.id}","id",repair);
             try(var executor=Executors.newFixedThreadPool(2)){
