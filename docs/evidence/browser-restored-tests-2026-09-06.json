@@ -1,0 +1,81 @@
+{
+  "source": "output/playwright/results.json",
+  "instance": "Restored independent Compose project, http://localhost:18088",
+  "playwrightVersion": "1.63.0",
+  "stats": {
+    "startTime": "2026-09-06T11:14:09.049Z",
+    "duration": 10582.821,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "居民可以提交真实报修并查看工单状态",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4015,
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "title": "社区问答展示检索来源并可展开原文",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 780,
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "title": "resident 的业务页面可加载且没有浏览器异常",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1611,
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "title": "staff 的业务页面可加载且没有浏览器异常",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 943,
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "title": "admin 的业务页面可加载且没有浏览器异常",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1761,
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "title": "居民手机布局无横向溢出且导航可用",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 692,
+          "retry": 0
+        }
+      ]
+    }
+  ]
+}

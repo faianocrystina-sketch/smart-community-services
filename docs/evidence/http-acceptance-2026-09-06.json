@@ -1,0 +1,89 @@
+{
+  "timestamp": "2026-09-06T10:57:41.187Z",
+  "base": "http://localhost:8080/api/v1",
+  "platform": "win32 10.0.26200",
+  "cpu": "AMD Ryzen 9 7845HX with Radeon Graphics        ",
+  "ramGB": 15,
+  "results": [
+    {
+      "name": "公开健康检查、未登录拦截及 CSRF 防护",
+      "passed": true,
+      "durationMs": 215
+    },
+    {
+      "name": "三角色登录及错误密码",
+      "passed": true,
+      "durationMs": 424
+    },
+    {
+      "name": "居民注册、未认证限制及资料修改",
+      "passed": true,
+      "durationMs": 163
+    },
+    {
+      "name": "认证驳回、重提、批准及重复申请限制",
+      "passed": true,
+      "durationMs": 103
+    },
+    {
+      "name": "图片内容校验及未绑定附件归属",
+      "passed": true,
+      "durationMs": 90
+    },
+    {
+      "name": "规则自动派单、附件绑定与工单越权拦截",
+      "passed": true,
+      "durationMs": 110
+    },
+    {
+      "name": "报修处理、退回重修、确认与一次评价",
+      "passed": true,
+      "durationMs": 156
+    },
+    {
+      "name": "无关键词保留待分派及居民撤销",
+      "passed": true,
+      "durationMs": 41
+    },
+    {
+      "name": "工作人员管理、禁用与权限归属",
+      "passed": true,
+      "durationMs": 177
+    },
+    {
+      "name": "投诉受理回复与隐私",
+      "passed": true,
+      "durationMs": 61
+    },
+    {
+      "name": "公告草稿、发布、置顶与撤下",
+      "passed": true,
+      "durationMs": 50
+    },
+    {
+      "name": "活动最后一个名额并发竞争及重复取消",
+      "passed": true,
+      "durationMs": 115
+    },
+    {
+      "name": "知识发布、中文检索来源、无密钥退化及无结果",
+      "passed": true,
+      "durationMs": 23
+    },
+    {
+      "name": "站内通知已读、通知归属及统计",
+      "passed": true,
+      "durationMs": 28
+    },
+    {
+      "name": "修改密码验证原密码及新密码登录",
+      "passed": true,
+      "durationMs": 320
+    },
+    {
+      "name": "退出后 Session 失效",
+      "passed": true,
+      "durationMs": 6
+    }
+  ]
+}

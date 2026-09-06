@@ -4,6 +4,8 @@
 
 一个 Git 仓库管理前后端源码、数据库迁移、测试、部署和文档。GitHub 仓库名称约定为 `smart-community-services`，保持私有。远程地址、PR 和标签以真实仓库记录为准。
 
+实际私有仓库：[faianocrystina-sketch/smart-community-services](https://github.com/faianocrystina-sketch/smart-community-services)。首版实现由 [PR #8](https://github.com/faianocrystina-sketch/smart-community-services/pull/8) 关联 7 项功能 Issue，GitHub 上保留 4 个教学里程碑。
+
 `main` 保存可运行版本，开发分支以 `codex/` 开头。实施初期采用 `codex/platform` 整合首个可运行平台，后续功能分为 `codex/repair-flow`、`codex/activity-registration` 等。初始仓库的代码搭建与功能整合可以在同一轮协作中完成，四周是教学计划，不伪造四周提交时间。
 
 ## 2. 每项功能的工作流程

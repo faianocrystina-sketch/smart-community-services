@@ -28,7 +28,7 @@ try {
         & docker compose cp 'backend:/app/uploads' (Join-Path $backupRoot 'uploads')
         if ($LASTEXITCODE -ne 0) { throw '附件备份失败，该备份目录不可用于完整恢复。' }
     } else {
-        New-Item -ItemType Directory -Path (Join-Path $backupRoot 'uploads') | Out-Null
+        throw '后端容器不存在，无法确认附件卷内容。请先运行 docker compose create backend 后重新备份；不将空目录当作完整附件备份。'
     }
     $revision = & git rev-parse HEAD 2>$null
     [ordered]@{

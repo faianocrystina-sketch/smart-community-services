@@ -36,7 +36,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw '数据库恢复失败，请保留现场排查。' }
     & docker compose -p $TargetProject build backend frontend
     if ($LASTEXITCODE -ne 0) { throw '应用镜像构建失败。' }
-    & docker compose -p $TargetProject create --no-deps backend
+    & docker compose -p $TargetProject create backend
     if ($LASTEXITCODE -ne 0) { throw '恢复应用容器创建失败。' }
     & docker compose -p $TargetProject cp (Join-Path $backupRoot 'uploads/.') 'backend:/app/uploads/'
     if ($LASTEXITCODE -ne 0) { throw '附件恢复失败。' }

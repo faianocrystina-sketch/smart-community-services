@@ -32,6 +32,8 @@ powershell -ExecutionPolicy Bypass -File scripts/Backup-Platform.ps1 -OutputDire
 
 SQL 在容器内部写入文件，再使用 `docker compose cp` 复制，避免 Windows PowerShell 的文本管道改变 SQL 中文编码。脚本不会删除既有备份，也不会删除数据库或卷。
 
+后端容器不存在时脚本会中止，因为附件卷可能仍包含文件；先运行 `docker compose create backend`，再重新执行备份。
+
 ## 3. 在独立项目恢复
 
 恢复脚本默认建立新项目 `smart-community-restore`，不覆盖当前平台。若目标已有容器或持久化卷会拒绝运行，需要另选全新的项目名。
@@ -60,6 +62,17 @@ powershell -ExecutionPolicy Bypass -File scripts/Restore-Platform.ps1 -BackupDir
 6. 记录测试时间、备份时间、Git 提交、恢复项目名和结果。
 
 备份任务只保证生成文件，恢复演练才证明这些文件可用于恢复。报告未记录完整演练时，不宣称恢复已验证。
+
+仓库提供针对虚构演示环境的可重复验证脚本（先安装前端依赖）。依次运行：
+
+```powershell
+# 原平台创建一条含 PNG 附件的验收工单，并保存待核对的记录和文件摘要
+node tests/backup-verify.mjs prepare
+# 执行第 2、3 节的备份和独立恢复，再等待恢复服务 health 返回 UP
+node tests/backup-verify.mjs verify
+```
+
+默认原平台地址为 `http://localhost:8088`，恢复地址为 `http://localhost:18088`；需要时通过 `BACKUP_TEST_URL` 覆盖。两步应使用同一工作目录的 `output/acceptance/backup-fixture.json`，核对前不要在恢复库新增工单。脚本校验登录、工单内容与数量、附件关联和图片 SHA-256，一致性结果写入 `output/acceptance/backup-result.json`。
 
 ## 5. 后续维护
 
