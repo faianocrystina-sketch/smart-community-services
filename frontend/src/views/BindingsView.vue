@@ -1,0 +1,18 @@
+<script setup lang="ts">
+import { ref,computed } from 'vue'
+import { ElMessage } from 'element-plus'
+import { get,post,errorMessage } from '../api'
+import { useLoad } from '../composables/useLoad'
+import { dateTime } from '../domain'
+import type { Binding } from '../types'
+import PageHeading from '../components/PageHeading.vue'
+import LoadState from '../components/LoadState.vue'
+import StatusBadge from '../components/StatusBadge.vue'
+const items=ref<Binding[]>([]),status=ref('PENDING'),selected=ref<Binding|null>(null),approved=ref(true),reason=ref(''),busy=ref(false),formError=ref('')
+const {loading,error,reload}=useLoad(async()=>{items.value=await get<Binding[]>('/bindings',{status:status.value})})
+const visible=computed(()=>items.value.filter(item=>!status.value||item.status===status.value))
+function open(item:Binding){selected.value=item;approved.value=true;reason.value='';formError.value=''}
+async function review(){if(!selected.value)return;formError.value='';if(!approved.value&&!reason.value.trim()){formError.value='驳回时请填写原因，便于居民补充后重新申请。';return}busy.value=true;try{await post(`/bindings/${selected.value.id}/review`,{approved:approved.value,reason:reason.value});selected.value=null;ElMessage.success('审核结果已通知居民。');await reload()}catch(e){formError.value=errorMessage(e)}finally{busy.value=false}}
+</script>
+<template><PageHeading title="认证审核" description="核对居民与房屋信息，通过审核后开放社区服务。"><el-button @click="reload" :loading="loading">刷新申请</el-button></PageHeading><el-radio-group v-model="status" class="tabs-space" @change="reload"><el-radio-button value="PENDING">待审核</el-radio-button><el-radio-button value="APPROVED">已通过</el-radio-button><el-radio-button value="REJECTED">已驳回</el-radio-button><el-radio-button value="">全部</el-radio-button></el-radio-group><LoadState :loading="loading" :error="error" @retry="reload"><section class="panel table-panel"><el-table :data="visible" empty-text="暂无该状态的认证申请。"><el-table-column prop="displayName" label="申请居民" min-width="110" /><el-table-column prop="houseLabel" label="申请房屋" min-width="180" /><el-table-column label="申请时间" min-width="170"><template #default="{row}">{{dateTime(row.createdAt)}}</template></el-table-column><el-table-column label="状态" min-width="100"><template #default="{row}"><span v-if="row.status==='PENDING'" class="status-badge pending">待审核</span><StatusBadge v-else :status="row.status" /></template></el-table-column><el-table-column prop="reason" label="审核说明" min-width="160" /><el-table-column label="操作" width="100" fixed="right"><template #default="{row}"><el-button v-if="row.status==='PENDING'" type="primary" link @click="open(row)">审核</el-button><span v-else class="muted">已处理</span></template></el-table-column></el-table></section></LoadState><el-dialog :model-value="!!selected" title="审核居民认证" width="520px" :close-on-click-modal="!busy" :close-on-press-escape="!busy" :show-close="!busy" @close="!busy&&(selected=null)"><template v-if="selected"><div class="soft-notice"><p>申请居民：{{selected.displayName}}</p><p>申请房屋：{{selected.houseLabel}}</p></div><el-alert v-if="formError" :title="formError" type="error" :closable="false" /><el-form label-position="top"><el-form-item label="审核结果"><el-radio-group v-model="approved"><el-radio :value="true">通过认证</el-radio><el-radio :value="false">驳回申请</el-radio></el-radio-group></el-form-item><el-form-item label="审核说明" :required="!approved"><el-input v-model="reason" type="textarea" :rows="4" maxlength="500" :placeholder="approved?'可填写核验说明':'请说明未通过的原因及需要补充的信息'" /></el-form-item></el-form></template><template #footer><el-button :disabled="busy" @click="selected=null">取消</el-button><el-button type="primary" :loading="busy" @click="review">提交审核结果</el-button></template></el-dialog></template>
+

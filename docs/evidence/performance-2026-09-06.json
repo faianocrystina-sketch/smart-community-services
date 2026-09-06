@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-09-06T10:57:45.656Z",
+  "databaseRepairCount": 1000,
+  "concurrentSessions": 20,
+  "distinctAuthenticatedUsers": 20,
+  "ordersPerTestResident": "49-50",
+  "requestCount": 1000,
+  "excludes": [
+    "login",
+    "file upload",
+    "AI requests"
+  ],
+  "overall": {
+    "count": 1000,
+    "p50Ms": 9.32,
+    "p95Ms": 13.79,
+    "maxMs": 29.71
+  },
+  "perEndpoint": {
+    "/repairs": {
+      "count": 260,
+      "p50Ms": 11.04,
+      "p95Ms": 23.94,
+      "maxMs": 29.71
+    },
+    "/announcements": {
+      "count": 260,
+      "p50Ms": 9.13,
+      "p95Ms": 12.31,
+      "maxMs": 13.96
+    },
+    "/activities": {
+      "count": 240,
+      "p50Ms": 8.29,
+      "p95Ms": 12.52,
+      "maxMs": 20.84
+    },
+    "/notifications": {
+      "count": 240,
+      "p50Ms": 8.01,
+      "p95Ms": 12.69,
+      "maxMs": 25.29
+    }
+  },
+  "requestsPerSecond": 2066.45,
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26200",
+    "cpu": "AMD Ryzen 9 7845HX with Radeon Graphics        ",
+    "cores": 24,
+    "memoryGB": 15.2,
+    "node": "v24.11.1"
+  }
+}

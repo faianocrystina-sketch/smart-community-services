@@ -1,0 +1,65 @@
+{
+  "source": "backend/target/surefire-reports/TEST-*.xml",
+  "suites": [
+    {
+      "name": "com.community.CommunityIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 18.231,
+      "cases": [
+        "chineseFulltextAndOfflineFallbackAreRealDatabaseQueries",
+        "capacityOneAllowsOnlyOneConcurrentRegistration",
+        "repairLifecycleRejectsIllegalTransitionsAndDuplicateRating",
+        "loginCsrfAndResidentIsolation",
+        "automaticAssignmentUsesWorkloadAndManualAssignmentWinsRace",
+        "automaticAssignmentFailureDoesNotRollBackResidentSubmission",
+        "newResidentCanApplyAfterRejectionAndNeedsVerification",
+        "concurrentBindingSubmissionsCreateOnlyOnePendingApplication"
+      ]
+    },
+    {
+      "name": "com.community.knowledge.ModelClientTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.236,
+      "cases": [
+        "validAnswerRetainsCitationAndNoToolsAreSent",
+        "missingCredentialsDoNotCallProvider",
+        "requestTimeoutFallsBack",
+        "httpFailureFallsBack",
+        "unknownCitationFallsBack",
+        "uncitedAnswerFallsBack",
+        "mixedMalformedOrCompositeCitationsAreRejected"
+      ]
+    },
+    {
+      "name": "com.community.repair.AttachmentValidationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.084,
+      "cases": [
+        "rejectsForgedWebpHeader",
+        "acceptsDecodedImagesAndRejectsRenamedText"
+      ]
+    },
+    {
+      "name": "com.community.repair.RepairClassifierTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.003,
+      "cases": [
+        "uniqueCategoryCountsDistinctKeywords",
+        "tiedOrUnknownCategoriesRequireManualDispatch",
+        "otherIsAnExplicitCategory"
+      ]
+    }
+  ]
+}

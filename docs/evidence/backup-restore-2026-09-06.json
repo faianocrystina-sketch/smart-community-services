@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-09-06T11:14:08.521Z",
+  "restoredBaseURL": "http://localhost:18088",
+  "passed": true,
+  "checks": [
+    "authenticated access",
+    "repair content",
+    "repair count",
+    "attachment association",
+    "attachment SHA-256"
+  ],
+  "attachmentId": 1,
+  "repairId": 8,
+  "title": "备份恢复验收：现场图片记录",
+  "sha256": "a38a4ff7320a3d8764ac959b264f15e335360d7c1e23a0627dee7f366c95c58f",
+  "ownerRepairCount": 7
+}
