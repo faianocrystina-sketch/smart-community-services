@@ -11,6 +11,7 @@ async function login(page, username) {
 }
 
 test('居民可以提交真实报修并查看工单状态', async ({ page }) => {
+  test.setTimeout(90000);
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await login(page, 'resident');
   await page.goto('/repairs/new');
@@ -24,7 +25,45 @@ test('居民可以提交真实报修并查看工单状态', async ({ page }) => 
   await expect(page.getByText('已分派', { exact: true }).first()).toBeVisible();
   await mkdir('output/playwright', { recursive: true });
   await page.screenshot({ path: 'output/playwright/resident-repair.png', fullPage: true });
+  const repairUrl = page.url();
+  const switchUser = async name => {
+    await page.getByRole('button', { name: '退出登录', exact: true }).click();
+    await expect(page).toHaveURL(/\/login/);
+    await login(page, name);
+    await page.goto(repairUrl);
+    await expect(page.getByRole('heading', { name: title })).toBeVisible();
+  };
+  const perform = async (label, placeholder, value) => {
+    await page.getByRole('button', { name: label, exact: true }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    if (placeholder) await dialog.getByPlaceholder(placeholder).fill(value);
+    await dialog.locator('.el-dialog__footer .el-button--primary').click();
+    await expect(dialog).toBeHidden();
+  };
+  await switchUser('staff');
+  await perform('开始处理');
+  await perform('提交处理结果', '请说明问题原因、处理方式及结果', '已更换水管接头，请居民检查。');
+  await switchUser('resident');
+  await perform('退回继续处理', '请说明还有哪些问题未解决', '接口仍有少量滴水，请复查。');
+  await switchUser('staff');
+  await perform('提交处理结果', '请说明问题原因、处理方式及结果', '已重新密封，确认不再漏水。');
+  await switchUser('resident');
+  await perform('确认完成');
+  await perform('评价服务', '你的反馈会帮助我们改进社区服务', '谢谢师傅耐心处理。');
+  await expect(page.getByRole('heading', { name: '本次服务评价' })).toBeVisible();
+  await expect(page.getByText('谢谢师傅耐心处理。', { exact: true })).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test('社区问答展示检索来源并可展开原文', async ({ page }) => {
+  await login(page, 'resident');
+  await page.goto('/assistant');
+  await page.getByRole('button', { name: '如何提交报修？' }).click();
+  await expect(page.getByText('知识库检索结果', { exact: true })).toBeVisible();
+  await page.locator('.answer-sources button').first().click();
+  await expect(page.getByRole('dialog', { name: '参考资料原文' })).toBeVisible();
+  await expect(page.getByRole('dialog').locator('.prose-text')).not.toBeEmpty();
 });
 
 for (const [username, screens] of [
@@ -39,9 +78,11 @@ for (const [username, screens] of [
     for (const [path, title] of screens) {
       await page.goto(path);
       await expect(page.locator('main')).toBeVisible();
-      await expect(page.locator('.topbar')).toContainText(title);
+      if (path === '/') await expect(page.locator('.topbar')).toContainText(title);
+      else await expect(page.getByRole('heading', { name: title, exact: true }).first()).toBeVisible();
       await expect(page.locator('.el-skeleton')).toHaveCount(0);
       await expect(page.getByRole('button', { name: '重试', exact: true })).toHaveCount(0);
+      if (path === '/admin/statistics') await expect(page.locator('.chart canvas')).toHaveCount(2);
     }
     await mkdir('output/playwright', { recursive: true });
     await page.screenshot({ path: `output/playwright/${username}-desktop.png`, fullPage: true });

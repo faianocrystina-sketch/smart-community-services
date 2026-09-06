@@ -1,0 +1,2 @@
+<script setup lang="ts">defineProps<{loading:boolean;error:string}>();defineEmits<{retry:[]}>()</script>
+<template><el-skeleton v-if="loading" animated :rows="6" class="panel skeleton-panel" /><div v-else-if="error" role="alert" class="panel error-panel"><el-result icon="warning" title="暂时未能加载" :sub-title="error"><template #extra><el-button @click="$emit('retry')">重新加载</el-button></template></el-result></div><slot v-else /></template>

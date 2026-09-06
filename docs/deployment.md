@@ -52,7 +52,7 @@ powershell -ExecutionPolicy Bypass -File scripts/Start-Platform.ps1 -DatabaseOnl
 后端终端设置环境变量。将 JDK 路径替换为本机实际安装目录；如果本工作区已有 `.tools/jdk21`，可直接使用下例。不要把 Java 11 作为项目运行时。
 
 ```powershell
-$env:JAVA_HOME = (Resolve-Path .tools/jdk21).Path
+$env:JAVA_HOME = (Resolve-Path '.tools/jdk21/jdk-21.0.12.1+1').Path
 $env:Path = "$env:JAVA_HOME/bin;$env:Path"
 $env:DB_URL = 'jdbc:mysql://localhost:3307/community?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false'
 $env:DB_USERNAME = 'community'
