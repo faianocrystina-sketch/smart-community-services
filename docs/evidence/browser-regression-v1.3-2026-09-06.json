@@ -1,0 +1,87 @@
+{
+  "stage": "v1.3.0",
+  "kind": "CONTAINER_V1_REGRESSION",
+  "collectedAt": "2026-09-06T20:45:34.7003786+08:00",
+  "source": "output/playwright/results.json",
+  "baseUrl": "http://localhost:8088",
+  "stats": {
+    "startTime": "2026-09-06T12:42:21.961Z",
+    "duration": 11487.138,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "居民可以提交真实报修并查看工单状态",
+      "file": "ui.spec.mjs",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 3910
+        }
+      ]
+    },
+    {
+      "title": "社区问答展示检索来源并可展开原文",
+      "file": "ui.spec.mjs",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1069
+        }
+      ]
+    },
+    {
+      "title": "resident 的业务页面可加载且没有浏览器异常",
+      "file": "ui.spec.mjs",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1834
+        }
+      ]
+    },
+    {
+      "title": "staff 的业务页面可加载且没有浏览器异常",
+      "file": "ui.spec.mjs",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 967
+        }
+      ]
+    },
+    {
+      "title": "admin 的业务页面可加载且没有浏览器异常",
+      "file": "ui.spec.mjs",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1991
+        }
+      ]
+    },
+    {
+      "title": "居民手机布局无横向溢出且导航可用",
+      "file": "ui.spec.mjs",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 872
+        }
+      ]
+    }
+  ],
+  "reportSha256": "6c2f2820e3a2f5b9463a2ad2a410363b753b578a6778ae280bd21cc8a37656a1",
+  "limitations": [
+    "Six existing browser regression scenarios; new v1.3 browser scenarios are reported separately."
+  ]
+}

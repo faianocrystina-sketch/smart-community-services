@@ -11,7 +11,7 @@
 在仓库根目录执行：
 
 ```powershell
-Copy-Item .env.example .env
+if (!(Test-Path -LiteralPath '.env')) { Copy-Item -LiteralPath '.env.example' -Destination '.env' }
 docker compose up -d --build
 docker compose ps
 docker compose logs --tail 100 backend
@@ -92,10 +92,23 @@ npm run dev
 | `AI_BASE_URL` | https://api.openai.com/v1 | OpenAI-compatible API 基础地址 |
 | `AI_MODEL` | gpt-4.1-mini | 示例模型名，需要按服务方提供的模型配置 |
 | `AI_API_KEY` | 空 | 仅后端读取；前端不得包含密钥 |
+| `AI_VISION_MODEL` | 空 | 独立视觉模型；未配置时不执行图片识别 |
+| `AI_VISION_BASE_URL`、`AI_VISION_API_KEY` | 继承文字配置 | 可覆盖视觉接口地址和密钥 |
+| `AI_EMBEDDING_MODEL` | 空 | 独立向量模型，用于可选语义检索 |
+| `AI_EMBEDDING_BASE_URL`、`AI_EMBEDDING_API_KEY` | 继承文字配置 | 可覆盖 `/embeddings` 地址和密钥 |
+| `AI_TIMEOUT_MS` | 15000 | 单次模型请求超时毫秒；一条助手消息可能包含多次请求 |
+| `AI_DAILY_LIMIT` | 300 | 每日调用次数上限，包含重试/embedding，不是金额预算 |
+| `QDRANT_URL` | 空 | 可选派生向量索引；容器后端使用 http://qdrant:6333 |
 
 `.env` 用于 Compose 变量替换，Spring Boot 本地进程不会自动读取这个文件。配置本地终端时要显式设置对应环境变量。更换已有数据库的 `.env` 密码不会修改卷内现有账号密码，需要通过数据库账号管理完成修改后再同步应用配置。
 
-MySQL 使用 `utf8mb4` 与 `ngram_token_size=2`，已发布知识通过 FULLTEXT ngram 检索。外部模型调用最多等待 15 秒，失败回退至检索结果；没有可用来源时不会调用模型。
+MySQL 使用 `utf8mb4` 与 `ngram_token_size=2`，有效的已发布知识通过 FULLTEXT ngram 检索。知识问答在没有来源时直接返回无结果；模型失败时返回检索原文。办事助手的意图提取、账单说明和报告采用独立用途记录，失败时可继续规则查询与普通表单。管理员在助手能力面板逐项验证文字、视觉和 embedding；“已配置”不等于“已验证”。
+
+### 可选向量服务
+
+启用有效 embedding 配置，在 `.env` 设置 `QDRANT_URL=http://qdrant:6333`，再执行 `docker compose --profile vectors up -d --build`。Qdrant 仅绑定本地 6333 端口，使用 `qdrant_data` 卷；本地 Java 进程改用 `http://localhost:6333`。知识发布生效后，后台每 60 秒检查并续建当前版本待处理片段，每轮最多两个，失败退避；管理员也可手动触发。未启用此 profile 或向量服务不可用时，MySQL 业务和关键词检索继续可用。
+
+本期备份脚本不复制 Qdrant 卷，恢复后从 MySQL 知识原文及分段重建。完整步骤与模型配置见 [v1.3.0 阶段交付](v1.3-delivery.md)。实际模型效果仍需独立验收。
 
 ## 5. 实际部署边界
 
@@ -104,7 +117,7 @@ MySQL 使用 `utf8mb4` 与 `ngram_token_size=2`，已发布知识通过 FULLTEXT
 1. 使用独立数据库及高强度密码，关闭 `demo`，通过受控初始化方式建立管理员账号。空生产库不会自动提供可登录的演示管理员。
 2. 域名通过 HTTPS 反向代理访问，设置 `COOKIE_SECURE=true`，保留 HttpOnly 与 CSRF 防护。
 3. 不公开数据库端口，限制管理入口、附件存储和日志访问，设置持久化备份。
-4. 外部模型服务的域名、账号、模型和费用由部署方配置；只传递用户问题与已发布社区知识。真实模型连通性单独验收。
+4. 外部模型服务的域名、账号、模型和费用由部署方配置。文字问题与已发布知识可用于问答；用户同意后才发送其选中的图片或必要账单事实。个人业务数据不进入公共向量库；真实模型连通性和效果分别验收。
 5. 备份后再升级，先在独立环境运行迁移和业务测试。已有 Flyway 迁移不覆盖修改。
 
 这些步骤是实际部署要求，不代表仓库已经部署到公网。
@@ -123,5 +136,6 @@ MySQL 使用 `utf8mb4` 与 `ngram_token_size=2`，已发布知识通过 FULLTEXT
 | 页面 502 | 后端可能还在迁移/启动，查看 backend 日志及健康接口 |
 | 问答显示知识库检索 | 检查 AI 开关、密钥、网络和来源；此模式也是无外部依赖的正常模式 |
 | 中文知识无命中 | 检查 ngram 索引、发布状态、问题措辞和数据库字符集 |
+| 向量未生效 | 检查 vectors profile、QDRANT_URL、embedding 独立测试结果和当前知识版本索引返回值；恢复库中的 indexed 标记不能证明 Qdrant 中仍有向量 |
 
 不要在故障报告或截图中粘贴 `.env`、密钥或完整连接凭据。

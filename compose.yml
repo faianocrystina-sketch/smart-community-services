@@ -36,10 +36,25 @@ services:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-demo}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       UPLOAD_DIR: /app/uploads
+      DISPATCH_POLICY_VERSION: ${DISPATCH_POLICY_VERSION:-dispatch-2.2}
+      DISPATCH_STRATEGY: ${DISPATCH_STRATEGY:-LEAST_OPEN}
+      ALERT_REPEAT_WINDOW_DAYS: ${ALERT_REPEAT_WINDOW_DAYS:-30}
+      ALERT_REPEAT_THRESHOLD: ${ALERT_REPEAT_THRESHOLD:-3}
+      ALERT_OVERDUE_GRACE_MINUTES: ${ALERT_OVERDUE_GRACE_MINUTES:-0}
+      ALERT_MISSED_GRACE_DAYS: ${ALERT_MISSED_GRACE_DAYS:-0}
       AI_ENABLED: ${AI_ENABLED:-false}
       AI_BASE_URL: ${AI_BASE_URL:-https://api.openai.com/v1}
       AI_MODEL: ${AI_MODEL:-gpt-4.1-mini}
       AI_API_KEY: ${AI_API_KEY:-}
+      AI_TIMEOUT_MS: ${AI_TIMEOUT_MS:-15000}
+      AI_DAILY_LIMIT: ${AI_DAILY_LIMIT:-300}
+      AI_VISION_MODEL: ${AI_VISION_MODEL:-}
+      AI_VISION_BASE_URL: ${AI_VISION_BASE_URL:-${AI_BASE_URL:-https://api.openai.com/v1}}
+      AI_VISION_API_KEY: ${AI_VISION_API_KEY:-${AI_API_KEY:-}}
+      AI_EMBEDDING_MODEL: ${AI_EMBEDDING_MODEL:-}
+      AI_EMBEDDING_BASE_URL: ${AI_EMBEDDING_BASE_URL:-${AI_BASE_URL:-https://api.openai.com/v1}}
+      AI_EMBEDDING_API_KEY: ${AI_EMBEDDING_API_KEY:-${AI_API_KEY:-}}
+      QDRANT_URL: ${QDRANT_URL:-}
       TZ: Asia/Shanghai
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
@@ -59,6 +74,18 @@ services:
       backend:
         condition: service_started
 
+  qdrant:
+    image: qdrant/qdrant:v1.18.2
+    profiles: [vectors]
+    restart: unless-stopped
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
 volumes:
   mysql_data:
   uploads:
+  qdrant_data:

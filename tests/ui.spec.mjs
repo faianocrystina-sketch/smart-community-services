@@ -63,7 +63,11 @@ test('社区问答展示检索来源并可展开原文', async ({ page }) => {
   await expect(page.getByText('知识库检索结果', { exact: true })).toBeVisible();
   await page.locator('.answer-sources button').first().click();
   await expect(page.getByRole('dialog', { name: '参考资料原文' })).toBeVisible();
-  await expect(page.getByRole('dialog').locator('.prose-text')).not.toBeEmpty();
+  const source = page.getByRole('dialog', { name: '参考资料原文' });
+  await expect(source.locator('.source-excerpt')).not.toBeEmpty();
+  await source.getByText('展开完整原文', { exact: true }).click();
+  await expect(source.locator('.el-collapse-item__content .prose-text')).toBeVisible();
+  await expect(source.locator('.el-collapse-item__content .prose-text')).not.toBeEmpty();
 });
 
 for (const [username, screens] of [

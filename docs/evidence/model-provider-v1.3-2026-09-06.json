@@ -1,0 +1,19 @@
+{
+  "createdAt": "2026-09-06T12:33:12.844Z",
+  "kind": "REAL_CONFIGURED_PROVIDER",
+  "providers": [
+    {
+      "kind": "text",
+      "status": "NOT_CONFIGURED"
+    },
+    {
+      "kind": "vision",
+      "status": "NOT_CONFIGURED"
+    },
+    {
+      "kind": "embedding",
+      "status": "NOT_CONFIGURED"
+    }
+  ],
+  "note": "连接成功仅验证传输和基本输出，不代表场景识别准确率或知识答案支持率通过。"
+}

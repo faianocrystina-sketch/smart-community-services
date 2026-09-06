@@ -34,7 +34,10 @@ public class Db {
                 if (c == '_') upper = true;
                 else { name.append(upper ? Character.toUpperCase(c) : c); upper = false; }
             }
-            result.put(name.toString(), value instanceof Timestamp ts ? ts.toLocalDateTime() : value);
+            Object normalized=value instanceof Timestamp ts?ts.toLocalDateTime():
+                value instanceof java.sql.Date date?date.toLocalDate():
+                value instanceof java.sql.Time time?time.toLocalTime():value;
+            result.put(name.toString(),normalized);
         });
         return result;
     }

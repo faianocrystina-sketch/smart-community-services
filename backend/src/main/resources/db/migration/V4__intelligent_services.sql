@@ -1,0 +1,65 @@
+ALTER TABLE knowledge ADD COLUMN version INT NOT NULL DEFAULT 1,
+ ADD COLUMN scope VARCHAR(200) NOT NULL DEFAULT '全社区',
+ ADD COLUMN valid_from DATETIME NULL, ADD COLUMN valid_until DATETIME NULL,
+ ADD COLUMN updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP;
+CREATE TABLE knowledge_revisions (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, knowledge_id BIGINT NOT NULL, version INT NOT NULL,
+ title VARCHAR(120) NOT NULL, keywords VARCHAR(400) NOT NULL, content TEXT NOT NULL,
+ status VARCHAR(20) NOT NULL, scope VARCHAR(200) NOT NULL, valid_from DATETIME NULL, valid_until DATETIME NULL,
+ created_by BIGINT NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY uq_knowledge_version(knowledge_id,version), FOREIGN KEY(knowledge_id) REFERENCES knowledge(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+INSERT INTO knowledge_revisions(knowledge_id,version,title,keywords,content,status,scope,valid_from,valid_until)
+ SELECT id,version,title,keywords,content,status,scope,valid_from,valid_until FROM knowledge;
+CREATE TABLE knowledge_chunks (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, knowledge_id BIGINT NOT NULL, version INT NOT NULL,
+ position INT NOT NULL, content TEXT NOT NULL, embedding_model VARCHAR(200) NULL,
+ indexed BOOLEAN NOT NULL DEFAULT FALSE, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY uq_chunk(knowledge_id,version,position), FOREIGN KEY(knowledge_id) REFERENCES knowledge(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE assistant_sessions (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, user_id BIGINT NOT NULL, title VARCHAR(100) NOT NULL,
+ context_json JSON NULL, busy_until DATETIME NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY(user_id) REFERENCES users(id), INDEX idx_assistant_user(user_id,updated_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE assistant_messages (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, session_id BIGINT NOT NULL, role VARCHAR(20) NOT NULL,
+ content TEXT NOT NULL, result_json JSON NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(session_id) REFERENCES assistant_sessions(id), INDEX idx_messages(session_id,id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE action_drafts (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, user_id BIGINT NOT NULL, session_id BIGINT NULL,
+ kind VARCHAR(30) NOT NULL, payload_json JSON NOT NULL, version INT NOT NULL DEFAULT 1,
+ status VARCHAR(20) NOT NULL DEFAULT 'PENDING', expires_at DATETIME NOT NULL,
+ result_json JSON NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(user_id) REFERENCES users(id), FOREIGN KEY(session_id) REFERENCES assistant_sessions(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE ai_runs (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, purpose VARCHAR(100) NOT NULL, model VARCHAR(200) NOT NULL,
+ mode VARCHAR(30) NOT NULL, reason VARCHAR(300) NOT NULL DEFAULT '', latency_ms BIGINT NOT NULL DEFAULT 0,
+ input_tokens INT NOT NULL DEFAULT 0, output_tokens INT NOT NULL DEFAULT 0,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, INDEX idx_ai_time(created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE ai_daily_usage (
+ day DATE PRIMARY KEY, calls INT NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE ai_feedback (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, user_id BIGINT NOT NULL, session_id BIGINT NOT NULL, message_id BIGINT NOT NULL,
+ helpful BOOLEAN NOT NULL, comment VARCHAR(1000) NOT NULL DEFAULT '', created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY uq_feedback(user_id,message_id), FOREIGN KEY(user_id) REFERENCES users(id),
+ FOREIGN KEY(session_id) REFERENCES assistant_sessions(id), FOREIGN KEY(message_id) REFERENCES assistant_messages(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE operation_reports (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, title VARCHAR(120) NOT NULL, period_start DATE NOT NULL, period_end DATE NOT NULL,
+ content TEXT NOT NULL, metrics_json JSON NOT NULL, source_json JSON NOT NULL, mode VARCHAR(30) NOT NULL,
+ status VARCHAR(20) NOT NULL DEFAULT 'DRAFT', created_by BIGINT NOT NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, published_at DATETIME NULL,
+ FOREIGN KEY(created_by) REFERENCES users(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE background_jobs (
+ job_key VARCHAR(80) PRIMARY KEY, status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+ attempts INT NOT NULL DEFAULT 0, next_run_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ lease_until DATETIME NULL, last_error VARCHAR(300) NOT NULL DEFAULT '',
+ started_at DATETIME NULL, completed_at DATETIME NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

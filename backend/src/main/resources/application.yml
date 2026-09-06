@@ -17,6 +17,7 @@ spring:
     hikari:
       maximum-pool-size: 12
       connection-timeout: 10000
+      connection-init-sql: "SET time_zone = '+08:00'"
   servlet:
     multipart:
       max-file-size: 5MB
@@ -35,8 +36,25 @@ springdoc:
     path: /api-docs
 app:
   uploads: ${UPLOAD_DIR:./uploads}
+  dispatch:
+    policy-version: ${DISPATCH_POLICY_VERSION:dispatch-2.2}
+    strategy: ${DISPATCH_STRATEGY:LEAST_OPEN}
+  operations:
+    repeat-window-days: ${ALERT_REPEAT_WINDOW_DAYS:30}
+    repeat-threshold: ${ALERT_REPEAT_THRESHOLD:3}
+    overdue-grace-minutes: ${ALERT_OVERDUE_GRACE_MINUTES:0}
+    missed-grace-days: ${ALERT_MISSED_GRACE_DAYS:0}
   ai:
     enabled: ${AI_ENABLED:false}
     base-url: ${AI_BASE_URL:https://api.openai.com/v1}
     model: ${AI_MODEL:gpt-4.1-mini}
     api-key: ${AI_API_KEY:}
+    timeout-ms: ${AI_TIMEOUT_MS:15000}
+    daily-limit: ${AI_DAILY_LIMIT:300}
+    vision-model: ${AI_VISION_MODEL:}
+    vision-base-url: ${AI_VISION_BASE_URL:${AI_BASE_URL:https://api.openai.com/v1}}
+    vision-api-key: ${AI_VISION_API_KEY:${AI_API_KEY:}}
+    embedding-model: ${AI_EMBEDDING_MODEL:}
+    embedding-base-url: ${AI_EMBEDDING_BASE_URL:${AI_BASE_URL:https://api.openai.com/v1}}
+    embedding-api-key: ${AI_EMBEDDING_API_KEY:${AI_API_KEY:}}
+    qdrant-url: ${QDRANT_URL:}
