@@ -9,7 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 
 /** Fictional teaching data. This runner is enabled only by the explicit demo profile. */
-@Component @Profile("demo")
+@Component @Profile("demo") @org.springframework.core.annotation.Order(0)
 public class DemoData implements CommandLineRunner {
     private final Db db;private final PasswordEncoder passwords;
     public DemoData(Db db,PasswordEncoder passwords){this.db=db;this.passwords=passwords;}

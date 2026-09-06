@@ -62,7 +62,7 @@ public class AuthController {
         return Map.of("message", "密码已更新");
     }
     public Map<String, Object> publicUser(long id) {
-        return db.one("SELECT u.id,u.username,u.display_name,u.phone,u.role,u.enabled,u.house_id,CONCAT(h.building,' · ',h.unit,' · ',h.room) house_label FROM users u LEFT JOIN houses h ON h.id=u.house_id WHERE u.id=#{p.id}", "id", id);
+        return actor.enrich(db.one("SELECT u.id,u.username,u.display_name,u.phone,u.role,u.enabled,u.house_id,CONCAT(h.building,' · ',h.unit,' · ',h.room) house_label FROM users u LEFT JOIN houses h ON h.id=u.house_id WHERE u.id=#{p.id}", "id", id));
     }
     public static String validUsername(Map<String,Object> body) {
         String name = Input.text(body,"username",40);
