@@ -36,9 +36,9 @@ class Client {
   post(path, body = {}, expected) { return this.request('POST', path, body, expected); }
   put(path, body = {}, expected) { return this.request('PUT', path, body, expected); }
   async token() { this.csrf = await this.get('/auth/csrf'); return this.csrf; }
-  async login(username) {
+  async login(username, secret = password) {
     await this.token();
-    const user = await this.post('/auth/login', { username, password });
+    const user = await this.post('/auth/login', { username, password: secret });
     await this.token();
     return user;
   }
@@ -68,6 +68,7 @@ async function main() {
     assert.equal(adminUser.role, 'ADMIN'); assert.equal(staffUser.role, 'STAFF'); assert.equal(residentUser.role, 'RESIDENT');
     await guest.token(); await guest.post('/auth/login', { username: 'admin', password: 'wrong-password' }, 401);
     await resident.get('/statistics', 403); await staff.get('/complaints', 403);
+    await resident.post('/houses', { building: '越权楼栋', unit: '1', room: '101' }, 403);
   });
   await check('居民注册、未认证限制及资料修改', async () => {
     await newcomer.token();
@@ -99,6 +100,7 @@ async function main() {
     attachment = await resident.post('/attachments', form, [200, 201]);
     assert.ok(attachment.id);
     await other.get(`/attachments/${attachment.id}`, [403, 404]);
+    await resident.post('/repairs', { title: '图片数量边界', description: '测试超过五张图片。', location: '厨房', attachmentIds: Array(6).fill(attachment.id) }, 400);
   });
   await check('规则自动派单、附件绑定与工单越权拦截', async () => {
     repair = await resident.post('/repairs', { title: `厨房水管漏水 ${suffix}`, description: '厨房水管漏水，水龙头一直滴水，请安排维修。', location: '厨房', attachmentIds: [attachment.id] }, [200, 201]);
@@ -161,6 +163,7 @@ async function main() {
       try { return { client: c, value: await c.post(`/activities/${activity.id}/register`, {}, [200, 409, 400]) }; }
       catch (error) { throw error; }
     }));
+    assert.equal(attempts.filter(x => x.value.registered === true).length, 1, 'Exactly one concurrent registration may succeed');
     const winner = attempts.find(x => x.value.registered === true)?.client;
     assert.ok(winner, 'A user must win the last seat');
     assert.equal((await admin.get(`/activities/${activity.id}`)).registeredCount, 1);
@@ -190,6 +193,14 @@ async function main() {
     const stats = await admin.get('/statistics');
     assert.ok(stats.totalRepairs >= 2); assert.ok(stats.averageHours >= 0); assert.ok(stats.averageRating > 0);
     assert.equal(stats.categories.reduce((sum, x) => sum + Number(x.count), 0), stats.totalRepairs);
+  });
+  await check('修改密码验证原密码及新密码登录', async () => {
+    await newcomer.put('/auth/password', { oldPassword: 'Wrong123!', newPassword: 'Updated123!' }, 400);
+    await newcomer.put('/auth/password', { oldPassword: password, newPassword: 'Updated123!' });
+    const renewed = new Client('changed password');
+    await renewed.token();
+    await renewed.post('/auth/login', { username: `new_${suffix}`, password }, 401);
+    assert.equal((await renewed.login(`new_${suffix}`, 'Updated123!')).id, newUser.id);
   });
   await check('退出后 Session 失效', async () => {
     await newcomer.post('/auth/logout'); await newcomer.token(); await newcomer.get('/auth/me', 401);

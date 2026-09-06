@@ -10,7 +10,7 @@ if (process.env.ALLOW_TEST_DATA !== 'true') {
 const base = (process.env.TEST_BASE_URL || 'http://localhost:8080') + '/api/v1';
 const password = process.env.DEMO_PASSWORD || 'Community123!';
 
-async function session(username) {
+async function session(username, register = false) {
   const cookies = new Map();
   let csrf;
   const request = async (method, path, body) => {
@@ -24,28 +24,35 @@ async function session(username) {
     return result;
   };
   csrf = await request('GET', '/auth/csrf');
+  if (register) await request('POST', '/auth/register', { username, password, displayName: '性能验收居民', phone: '' });
   await request('POST', '/auth/login', { username, password });
   csrf = await request('GET', '/auth/csrf');
   return request;
 }
 
-const owner = await session('resident');
 const admin = await session('admin');
 const before = await admin('GET', '/statistics');
 const required = Math.max(0, 1000 - Number(before.totalRepairs));
+assert.ok(required >= 900, '请使用新的独立 demo 数据库，避免已有大量工单让测试变成空列表查询。');
+const suffix = Date.now().toString(36);
+const house = await admin('POST', '/houses', { building: `性能验收楼${suffix}`, unit: '1', room: '101' });
+const sessions = [];
+for (let i = 0; i < 20; i++) {
+  const request = await session(`perf_${suffix}_${i}`, true);
+  const binding = await request('POST', '/bindings', { houseId: house.id });
+  await admin('POST', `/bindings/${binding.id}/review`, { approved: true, reason: '性能测试虚构住户' });
+  sessions.push(request);
+}
 let seeded = 0;
-await Promise.all(Array.from({ length: 5 }, async () => {
-  for (;;) {
-    const n = seeded++;
-    if (n >= required) return;
-    await owner('POST', '/repairs', { title: `性能验收事项 ${n}`, description: '请协助核实这项测试事项的具体情况。', location: '验收测试区域', attachmentIds: [] });
-    if ((n + 1) % 200 === 0) console.log(`Seeded ${n + 1}/${required}`);
+await Promise.all(sessions.map(async (request, index) => {
+  const count = Math.floor(required / 20) + (index < required % 20 ? 1 : 0);
+  for (let i = 0; i < count; i++) {
+    await request('POST', '/repairs', { title: `性能验收事项 ${index}-${i}`, description: '请协助核实这项测试事项的具体情况。', location: '验收测试区域', attachmentIds: [] });
+    if (++seeded % 200 === 0) console.log(`Seeded ${seeded}/${required}`);
   }
 }));
 const totalRepairs = Number((await admin('GET', '/statistics')).totalRepairs);
 assert.ok(totalRepairs >= 1000);
-const sessions = [];
-for (let i = 0; i < 20; i++) sessions.push(await session(i % 2 ? 'admin' : 'resident'));
 const endpoints = ['/repairs', '/announcements', '/activities', '/notifications'];
 await Promise.all(sessions.map(async request => { for (const endpoint of endpoints) await request('GET', endpoint); }));
 const samples = [];
@@ -63,7 +70,7 @@ const stats = values => {
   const sorted = values.slice().sort((a, b) => a - b);
   return { count: sorted.length, p50Ms: +sorted[Math.ceil(sorted.length * .5) - 1].toFixed(2), p95Ms: +sorted[Math.ceil(sorted.length * .95) - 1].toFixed(2), maxMs: +sorted.at(-1).toFixed(2) };
 };
-const result = { timestamp: new Date().toISOString(), databaseRepairCount: totalRepairs, concurrentSessions: 20, authenticatedUsers: ['admin', 'resident'], requestCount: samples.length, excludes: ['login', 'file upload', 'AI requests'], overall: stats(samples.map(x => x.ms)), perEndpoint: Object.fromEntries(endpoints.map(e => [e, stats(samples.filter(x => x.endpoint === e).map(x => x.ms))])), requestsPerSecond: +(samples.length * 1000 / elapsedMs).toFixed(2), host: { platform: os.platform(), release: os.release(), cpu: os.cpus()[0].model, cores: os.cpus().length, memoryGB: +(os.totalmem() / 2 ** 30).toFixed(1), node: process.version } };
+const result = { timestamp: new Date().toISOString(), databaseRepairCount: totalRepairs, concurrentSessions: 20, distinctAuthenticatedUsers: 20, ordersPerTestResident: `${Math.floor(required / 20)}-${Math.ceil(required / 20)}`, requestCount: samples.length, excludes: ['login', 'file upload', 'AI requests'], overall: stats(samples.map(x => x.ms)), perEndpoint: Object.fromEntries(endpoints.map(e => [e, stats(samples.filter(x => x.endpoint === e).map(x => x.ms))])), requestsPerSecond: +(samples.length * 1000 / elapsedMs).toFixed(2), host: { platform: os.platform(), release: os.release(), cpu: os.cpus()[0].model, cores: os.cpus().length, memoryGB: +(os.totalmem() / 2 ** 30).toFixed(1), node: process.version } };
 await mkdir('output/acceptance', { recursive: true });
 await writeFile('output/acceptance/performance.json', JSON.stringify(result, null, 2));
 console.log(JSON.stringify(result, null, 2));
