@@ -1,0 +1,84 @@
+{
+  "timestamp": "2026-12-24T11:52:06.784Z",
+  "databaseRepairCount": 1000,
+  "concurrentSessions": 20,
+  "distinctAuthenticatedUsers": 20,
+  "ordersPerTestResident": "49-50",
+  "requestCount": 1080,
+  "excludes": [
+    "login",
+    "file upload",
+    "AI requests"
+  ],
+  "overall": {
+    "count": 1080,
+    "p50Ms": 8.42,
+    "p95Ms": 16.51,
+    "maxMs": 44.87
+  },
+  "perEndpoint": {
+    "/repairs": {
+      "count": 120,
+      "p50Ms": 11.12,
+      "p95Ms": 38.76,
+      "maxMs": 44.87
+    },
+    "/announcements": {
+      "count": 120,
+      "p50Ms": 8.78,
+      "p95Ms": 14.03,
+      "maxMs": 17.86
+    },
+    "/activities": {
+      "count": 120,
+      "p50Ms": 9.44,
+      "p95Ms": 16.68,
+      "maxMs": 20.38
+    },
+    "/notifications": {
+      "count": 120,
+      "p50Ms": 7.45,
+      "p95Ms": 15.16,
+      "maxMs": 20.06
+    },
+    "/bills": {
+      "count": 120,
+      "p50Ms": 7.82,
+      "p95Ms": 12.14,
+      "maxMs": 18.16
+    },
+    "/assets": {
+      "count": 120,
+      "p50Ms": 9.29,
+      "p95Ms": 15.25,
+      "maxMs": 23.76
+    },
+    "/resources": {
+      "count": 120,
+      "p50Ms": 6.94,
+      "p95Ms": 12.1,
+      "maxMs": 19.44
+    },
+    "/reservations": {
+      "count": 120,
+      "p50Ms": 7.31,
+      "p95Ms": 13.02,
+      "maxMs": 18.89
+    },
+    "/operations/todos": {
+      "count": 120,
+      "p50Ms": 8.53,
+      "p95Ms": 13.19,
+      "maxMs": 19.56
+    }
+  },
+  "requestsPerSecond": 2056.57,
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpu": "AMD Ryzen 9 7845HX with Radeon Graphics        ",
+    "cores": 24,
+    "memoryGB": 15.2,
+    "node": "v24.11.1"
+  }
+}

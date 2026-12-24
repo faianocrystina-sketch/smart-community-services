@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "stage": "v2.0.0",
+  "verifiedAt": "2026-12-24T11:49:11.020Z",
+  "backupDirectoryName": "20261224-194838-197",
+  "manifest": {
+    "createdAt": "2026-12-24T19:48:41.6289647+08:00",
+    "project": "smart-community-services",
+    "gitRevision": "db9eab0693cf888aa63c88ec4e9c0e7206f6a9c8",
+    "database": "community",
+    "databaseFile": "database.sql",
+    "uploadsDirectory": "uploads",
+    "applicationWritesPaused": true
+  },
+  "targetProject": "smart-community-restore-v2",
+  "ports": {
+    "mysql": 13308,
+    "backend": 18081,
+    "web": 18089
+  },
+  "passed": true,
+  "checks": {
+    "repairAndAttachments": {
+      "passed": true,
+      "newUploadId": 13
+    },
+    "householdAndPermissions": {
+      "passed": true,
+      "memberId": 12
+    },
+    "billingAndFinance": {
+      "passed": true,
+      "billId": 24,
+      "totalAmount": "90.00",
+      "paidAmount": "40.00",
+      "outstandingAmount": "50.00",
+      "adjustments": 2,
+      "payments": 2
+    },
+    "inspectionAndAsset": {
+      "passed": true,
+      "assetId": 13,
+      "linkedRepairStatus": "COMPLETED"
+    },
+    "reservationAndWaitlist": {
+      "passed": true,
+      "reservationId": 7,
+      "waitlistId": 1
+    },
+    "knowledgeAndReindex": {
+      "passed": true,
+      "docId": 13,
+      "version": 2,
+      "resetFirst": 1,
+      "resetRetry": 0
+    },
+    "assistantSessionAndDraft": {
+      "passed": true,
+      "sessionId": 19,
+      "draftId": 13
+    }
+  },
+  "note": "Qdrant vector index was not configured/backed up; MySQL knowledge chunks, revisions, and reindex UUID idempotency verified on restored instance."
+}
