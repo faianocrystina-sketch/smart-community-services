@@ -30,6 +30,15 @@ async function session(username, register = false) {
   return request;
 }
 
+const deadline = Date.now() + 90000;
+while (Date.now() < deadline) {
+  try {
+    const r = await fetch(`${base}/health`, { signal: AbortSignal.timeout(5000) });
+    if (r.ok && (await r.json())?.status === 'UP') break;
+  } catch { /* wait for isolated backend startup */ }
+  await new Promise(resolve => setTimeout(resolve, 2000));
+}
+
 const admin = await session('admin');
 const before = await admin('GET', '/statistics');
 const required = Math.max(0, 1000 - Number(before.totalRepairs));
@@ -39,8 +48,8 @@ const house = await admin('POST', '/houses', { building: `性能验收楼${suffi
 const sessions = [];
 for (let i = 0; i < 20; i++) {
   const request = await session(`perf_${suffix}_${i}`, true);
-  const binding = await request('POST', '/bindings', { houseId: house.id });
-  await admin('POST', `/bindings/${binding.id}/review`, { approved: true, reason: '性能测试虚构住户' });
+  const member = await request('POST', '/households/applications', { houseId: house.id, identity: 'OWNER' });
+  await admin('POST', `/households/members/${member.id}/review`, { approved: true, canManageBills: true, reason: '性能测试虚构住户' });
   sessions.push(request);
 }
 let seeded = 0;
@@ -53,12 +62,12 @@ await Promise.all(sessions.map(async (request, index) => {
 }));
 const totalRepairs = Number((await admin('GET', '/statistics')).totalRepairs);
 assert.ok(totalRepairs >= 1000);
-const endpoints = ['/repairs', '/announcements', '/activities', '/notifications'];
+const endpoints = ['/repairs', '/announcements', '/activities', '/notifications', '/bills', '/assets', '/resources', '/reservations', '/operations/todos'];
 await Promise.all(sessions.map(async request => { for (const endpoint of endpoints) await request('GET', endpoint); }));
 const samples = [];
 const startedAt = performance.now();
 await Promise.all(sessions.map(async request => {
-  for (let i = 0; i < 50; i++) {
+  for (let i = 0; i < 54; i++) {
     const endpoint = endpoints[i % endpoints.length];
     const t = performance.now();
     await request('GET', endpoint);

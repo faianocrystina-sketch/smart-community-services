@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)][string]$BackupDirectory,
     [ValidatePattern('^[a-z][a-z0-9-]+$')][string]$TargetProject = 'smart-community-restore',

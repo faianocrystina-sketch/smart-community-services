@@ -178,9 +178,20 @@ async function main() {
     assert.equal((await resident.get(`/activities/${activity.id}`)).status, 'CANCELLED');
   });
   await check('知识发布、中文检索来源、无密钥退化及无结果', async () => {
+    const caps = await resident.get('/assistant/capabilities');
     const article = await admin.post('/knowledge', { title: '社区图书借阅办理指南', keywords: '图书 借阅 图书室', content: '社区图书室位于活动中心一层，居民凭认证账号办理借阅，每次可借两本书。', status: 'PUBLISHED' }, [200, 201]);
     const answer = await resident.post('/assistant/ask', { question: '图书借阅怎么办理' });
-    assert.equal(answer.mode, 'RETRIEVAL'); assert.ok(answer.sources.length > 0 && answer.sources.length <= 3);
+    if (caps.text?.configured) {
+      assert.ok(['MODEL', 'RETRIEVAL'].includes(answer.mode), `Unexpected mode ${answer.mode}`);
+      if (answer.mode === 'MODEL') {
+        const ids = new Set(answer.sources.map(s => String(s.id)));
+        const matches = [...answer.answer.matchAll(/\[([0-9]+)\]/g)].map(m => m[1]);
+        assert.ok(matches.length > 0 && matches.every(id => ids.has(id)), `Invalid citations in ${answer.answer}`);
+      }
+    } else {
+      assert.equal(answer.mode, 'RETRIEVAL');
+    }
+    assert.ok(answer.sources.length > 0 && answer.sources.length <= 3);
     assert.ok(answer.sources.some(s => s.id === article.id));
     const missing = await resident.post('/assistant/ask', { question: `zxqvkj${suffix}ptn` });
     assert.equal(missing.mode, 'NO_RESULT'); assert.equal(missing.sources.length, 0);
