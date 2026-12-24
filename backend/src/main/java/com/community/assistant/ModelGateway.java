@@ -2,6 +2,7 @@ package com.community.assistant;
 
 import com.community.persistence.Db;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -53,6 +54,7 @@ public class ModelGateway {
     private final Db db;
     private final TransactionTemplate tx;
     private final boolean enabled;
+    private final boolean disableThinking;
     private final Endpoint text, vision, embedding;
     private final int dailyLimit;
     private final Duration timeout;
@@ -60,6 +62,40 @@ public class ModelGateway {
     private final JsonMapper json = JsonMapper.builder().build();
     private final Semaphore concurrent = new Semaphore(2);
 
+    public ModelGateway(
+            Db db,
+            TransactionTemplate tx,
+            boolean enabled,
+            String url,
+            String model,
+            String key,
+            String visionUrl,
+            String visionModel,
+            String visionKey,
+            String embeddingUrl,
+            String embeddingModel,
+            String embeddingKey,
+            long timeoutMs,
+            int dailyLimit) {
+        this(
+                db,
+                tx,
+                enabled,
+                url,
+                model,
+                key,
+                visionUrl,
+                visionModel,
+                visionKey,
+                embeddingUrl,
+                embeddingModel,
+                embeddingKey,
+                timeoutMs,
+                dailyLimit,
+                false);
+    }
+
+    @Autowired
     public ModelGateway(
             Db db,
             TransactionTemplate tx,
@@ -74,10 +110,12 @@ public class ModelGateway {
             @Value("${app.ai.embedding-model:}") String embeddingModel,
             @Value("${app.ai.embedding-api-key:}") String embeddingKey,
             @Value("${app.ai.timeout-ms:15000}") long timeoutMs,
-            @Value("${app.ai.daily-limit:300}") int dailyLimit) {
+            @Value("${app.ai.daily-limit:300}") int dailyLimit,
+            @Value("${app.ai.disable-thinking:false}") boolean disableThinking) {
         this.db = db;
         this.tx = tx;
         this.enabled = enabled;
+        this.disableThinking = disableThinking;
         this.text = new Endpoint(url, model, key);
         this.vision = new Endpoint(visionUrl, visionModel, visionKey);
         this.embedding = new Endpoint(embeddingUrl, embeddingModel, embeddingKey);
@@ -156,6 +194,7 @@ public class ModelGateway {
                             Map.of("role", "system", "content", system),
                             Map.of("role", "user", "content", content)));
             if (structured) body.put("response_format", Map.of("type", "json_object"));
+            if (disableThinking) body.put("enable_thinking", false);
             var response = post(endpoint, "/chat/completions", body);
             // Some compatible providers do not implement response_format. Retry without it, still
             // validate locally.
