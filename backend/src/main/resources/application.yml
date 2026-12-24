@@ -46,6 +46,7 @@ app:
     missed-grace-days: ${ALERT_MISSED_GRACE_DAYS:0}
   ai:
     enabled: ${AI_ENABLED:false}
+    disable-thinking: ${AI_DISABLE_THINKING:false}
     base-url: ${AI_BASE_URL:https://api.openai.com/v1}
     model: ${AI_MODEL:gpt-4.1-mini}
     api-key: ${AI_API_KEY:}

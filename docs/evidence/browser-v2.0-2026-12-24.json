@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "stage": "v2.0.0",
+  "collectedAt": "2026-12-24T12:00:53.917Z",
+  "baseUrl": "http://localhost:8088",
+  "totals": {
+    "expected": 16,
+    "passed": 16,
+    "unexpected": 0,
+    "skipped": 0,
+    "flaky": 0
+  },
+  "v1Regression": {
+    "stats": {
+      "startTime": "2026-12-24T12:00:18.278Z",
+      "duration": 15515.871,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "reportSha256": "ceae1100b62d15a4e573a25a9356bcfa7f4e8e408e076a9f4486965de92539b1",
+    "cases": [
+      {
+        "title": "居民可以提交真实报修并查看工单状态",
+        "file": "ui.spec.mjs",
+        "ok": true,
+        "status": "passed",
+        "durationMs": 4149
+      },
+      {
+        "title": "社区问答展示检索来源并可展开原文",
+        "file": "ui.spec.mjs",
+        "ok": true,
+        "status": "passed",
+        "durationMs": 3209
+      },
+      {
+        "title": "resident 的业务页面可加载且没有浏览器异常",
+        "file": "ui.spec.mjs",
+        "ok": true,
+        "status": "passed",
+        "durationMs": 2403
+      },
+      {
+        "title": "staff 的业务页面可加载且没有浏览器异常",
+        "file": "ui.spec.mjs",
+        "ok": true,
+        "status": "passed",
+        "durationMs": 1031
+      },
+      {
+        "title": "admin 的业务页面可加载且没有浏览器异常",
+        "file": "ui.spec.mjs",
+        "ok": true,
+        "status": "passed",
+        "durationMs": 1990
+      },
+      {
+        "title": "居民手机布局无横向溢出且导航可用",
+        "file": "ui.spec.mjs",
+        "ok": true,
+        "status": "passed",
+        "durationMs": 753
+      }
+    ]
+  },
+  "v2Acceptance": {
+    "stats": {
+      "startTime": "2026-12-24T12:00:34.743Z",
+      "duration": 19062.454,
+      "expected": 10,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "reportSha256": "b6f730203ed0297e7d7d07f6a76c5217149a8c673731857b928bc8434276d9fc",
+    "cases": [
+      {
+        "title": "resident 二期业务入口加载且无脚本错误",
+        "file": "ui-v2.spec.mjs",
+        "ok": true,
+        "status": "passed",
+        "durationMs": 1888
+      },
+      {
+        "title": "admin 二期业务入口加载且无脚本错误",
+        "file": "ui-v2.spec.mjs",
+        "ok": true,
+        "status": "passed",
+        "durationMs": 2617
+      },
+      {
+        "title": "finance 二期业务入口加载且无脚本错误",
+        "file": "ui-v2.spec.mjs",
+        "ok": true,
+        "status": "passed",
+        "durationMs": 1121
+      },
+      {
+        "title": "管理员可从界面录入设施并查看真实履历",
+        "file": "ui-v2.spec.mjs",
+        "ok": true,
+        "status": "passed",
+        "durationMs": 1021
+      },
+      {
+        "title": "居民从真实资源日历预约后可取消",
+        "file": "ui-v2.spec.mjs",
+        "ok": true,
+        "status": "passed",
+        "durationMs": 1510
+      },
+      {
+        "title": "助手草稿需要用户确认才生成报修，结果包含真实单号",
+        "file": "ui-v2.spec.mjs",
+        "ok": true,
+        "status": "passed",
+        "durationMs": 2812
+      },
+      {
+        "title": "手机端家庭、资源与助手界面没有横向溢出",
+        "file": "ui-v2.spec.mjs",
+        "ok": true,
+        "status": "passed",
+        "durationMs": 1088
+      },
+      {
+        "title": "线下收款经另一位财务人员复核后余额更新",
+        "file": "ui-v2.spec.mjs",
+        "ok": true,
+        "status": "passed",
+        "durationMs": 2553
+      },
+      {
+        "title": "巡检界面提交异常图片后保留关联报修",
+        "file": "ui-v2.spec.mjs",
+        "ok": true,
+        "status": "passed",
+        "durationMs": 1282
+      },
+      {
+        "title": "账单助手展示真实逐项差额并经确认提交异议",
+        "file": "ui-v2.spec.mjs",
+        "ok": true,
+        "status": "passed",
+        "durationMs": 2338
+      }
+    ]
+  }
+}

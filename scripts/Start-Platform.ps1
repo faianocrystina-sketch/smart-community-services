@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [switch]$DatabaseOnly,
     [int]$TimeoutSeconds = 240

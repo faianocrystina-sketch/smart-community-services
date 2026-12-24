@@ -1,0 +1,511 @@
+{
+  "schemaVersion": 1,
+  "stage": "v2.0.0",
+  "generatedAt": "2026-12-24T11:46:48.824Z",
+  "providerScope": {
+    "text": {
+      "configured": true,
+      "model": "deepseek-chat",
+      "verifiedLive": true
+    },
+    "vision": {
+      "configured": false,
+      "verifiedLive": false,
+      "note": "NOT_CONFIGURED; 50-image fallback verified only."
+    },
+    "embeddingAndVector": {
+      "configured": false,
+      "verifiedLive": false,
+      "note": "NOT_CONFIGURED; MySQL ngram lexical retrieval evaluated."
+    }
+  },
+  "issue13LiveChecks": {
+    "imageRepairFallback": {
+      "passed": true,
+      "mode": "RULES",
+      "repairId": 21,
+      "imageNotice": "视觉模型未返回有效识别，当前仅根据文字处理，请核对现场图片。"
+    },
+    "nlReservation": {
+      "passed": true,
+      "mode": "MODEL",
+      "reservationId": 6,
+      "resourceName": "Issue13场地-my1heu1d"
+    },
+    "consentedBillExplanationAndDispute": {
+      "passed": true,
+      "mode": "MODEL",
+      "backendDiff": "25.00",
+      "disputeId": 4
+    },
+    "weeklyReportDraft": {
+      "passed": true,
+      "reportId": 1,
+      "mode": "MODEL"
+    }
+  },
+  "realModelEvaluation": {
+    "timestamp": "2026-12-24T11:46:13.829Z",
+    "evalMode": "MODEL",
+    "provider": {
+      "textConfigured": true,
+      "textModel": "deepseek-chat",
+      "visionConfigured": false,
+      "embeddingConfigured": false
+    },
+    "repairs200": {
+      "totalSamples": 200,
+      "modeModelCount": 200,
+      "ruleClassifier": {
+        "total": 200,
+        "accuracy": 0.615,
+        "macroF1": 0.626,
+        "perClass": {
+          "PLUMBING": {
+            "tp": 29,
+            "fp": 2,
+            "fn": 26,
+            "precision": 0.9355,
+            "recall": 0.5273,
+            "f1": 0.6744
+          },
+          "FACILITY": {
+            "tp": 31,
+            "fp": 8,
+            "fn": 24,
+            "precision": 0.7949,
+            "recall": 0.5636,
+            "f1": 0.6596
+          },
+          "ENVIRONMENT": {
+            "tp": 36,
+            "fp": 9,
+            "fn": 19,
+            "precision": 0.8,
+            "recall": 0.6545,
+            "f1": 0.72
+          },
+          "OTHER": {
+            "tp": 27,
+            "fp": 58,
+            "fn": 8,
+            "precision": 0.3176,
+            "recall": 0.7714,
+            "f1": 0.45
+          }
+        }
+      },
+      "assistantExtraction": {
+        "intentAccuracy": 1,
+        "locationAccuracyWithLocation": 1,
+        "missingLocationAbstainRate": 1,
+        "draftsCreatedWithLocation": 150,
+        "draftsConfirmedWithLocation": 150,
+        "endToEndClassifierOnConfirmed": {
+          "total": 150,
+          "accuracy": 0.62,
+          "macroF1": 0.627,
+          "perClass": {
+            "PLUMBING": {
+              "tp": 20,
+              "fp": 1,
+              "fn": 22,
+              "precision": 0.9524,
+              "recall": 0.4762,
+              "f1": 0.6349
+            },
+            "FACILITY": {
+              "tp": 27,
+              "fp": 7,
+              "fn": 14,
+              "precision": 0.7941,
+              "recall": 0.6585,
+              "f1": 0.72
+            },
+            "ENVIRONMENT": {
+              "tp": 26,
+              "fp": 8,
+              "fn": 15,
+              "precision": 0.7647,
+              "recall": 0.6341,
+              "f1": 0.6933
+            },
+            "OTHER": {
+              "tp": 20,
+              "fp": 41,
+              "fn": 6,
+              "precision": 0.3279,
+              "recall": 0.7692,
+              "f1": 0.4598
+            }
+          }
+        }
+      }
+    },
+    "images50": {
+      "totalImages": 50,
+      "visionCapabilityConfigured": false,
+      "uploadedOk": 50,
+      "crossResidentRejected": 50,
+      "assistantFallbackOk": 50,
+      "confirmedRealRepairs": 50
+    },
+    "knowledge100": {
+      "totalQuestions": 100,
+      "vectorEmbeddingConfigured": false,
+      "answerable": {
+        "total": 70,
+        "recallAt3": 1,
+        "modeModelCount": 62,
+        "validCitationRate": 1,
+        "factGroupsTotal": 106,
+        "factGroupsSupported": 105,
+        "factSupportRate": 0.9906
+      },
+      "expiredOrWithdrawn": {
+        "total": 15,
+        "zeroLeakCount": 15,
+        "zeroLeakRate": 1
+      },
+      "unanswerable": {
+        "total": 15,
+        "refusedCount": 4,
+        "refusalRate": 0.2667
+      }
+    },
+    "assistant60": {
+      "totalScenarios": 60,
+      "passedScenarios": 56,
+      "completionRate": 0.9333,
+      "byGroup": {
+        "repair_single_turn": {
+          "total": 10,
+          "passed": 10,
+          "rate": 1
+        },
+        "repair_multi_turn": {
+          "total": 10,
+          "passed": 6,
+          "rate": 0.6
+        },
+        "reservation_direct_and_relative": {
+          "total": 12,
+          "passed": 12,
+          "rate": 1
+        },
+        "reservation_clarify_and_switch": {
+          "total": 8,
+          "passed": 8,
+          "rate": 1
+        },
+        "bill_explain_and_dispute": {
+          "total": 8,
+          "passed": 8,
+          "rate": 1
+        },
+        "my_repairs_query": {
+          "total": 4,
+          "passed": 4,
+          "rate": 1
+        },
+        "intent_switch": {
+          "total": 4,
+          "passed": 4,
+          "rate": 1
+        },
+        "edge_expiry_and_conflict": {
+          "total": 4,
+          "passed": 4,
+          "rate": 1
+        }
+      }
+    },
+    "security": {
+      "crossResidentBillBlocked": true,
+      "unauthorizedCheckinBlocked": true,
+      "financeSelfReviewBlocked": true,
+      "knowledgePromptInjectionBlocked": true,
+      "userPromptInjectionNoSideEffects": true,
+      "draftIdempotencyAndVersionGuard": true
+    },
+    "concurrency20": {
+      "competitors": 20,
+      "winners": 1,
+      "conflicts": 19,
+      "idempotentCancelRestoredCapacity": true
+    },
+    "aiRuns": {
+      "overall": {
+        "calls": 413,
+        "success": 413,
+        "failed": 0,
+        "p50Ms": 560,
+        "p95Ms": 986,
+        "maxMs": 1392,
+        "inputTokens": 189532,
+        "outputTokens": 20254
+      },
+      "estimatedReferenceCostCny": 0.5411,
+      "costNote": "按 DeepSeek 公开标准非缓存单价（输入 2 元/百万 tokens、输出 8 元/百万 tokens）估算，未计入缓存折扣，实际账单以提供方控制台为准。",
+      "byPurpose": {
+        "BILL_EXPLANATION": {
+          "calls": 6,
+          "success": 6,
+          "failed": 0,
+          "p50Ms": 668,
+          "p95Ms": 708,
+          "maxMs": 708,
+          "inputTokens": 2460,
+          "outputTokens": 361
+        },
+        "INTENT_EXTRACTION": {
+          "calls": 304,
+          "success": 304,
+          "failed": 0,
+          "p50Ms": 552,
+          "p95Ms": 934,
+          "maxMs": 1290,
+          "inputTokens": 116742,
+          "outputTokens": 15134
+        },
+        "KNOWLEDGE_ANSWER": {
+          "calls": 103,
+          "success": 103,
+          "failed": 0,
+          "p50Ms": 565,
+          "p95Ms": 1070,
+          "maxMs": 1392,
+          "inputTokens": 70330,
+          "outputTokens": 4759
+        }
+      }
+    }
+  },
+  "rulesBaselineEvaluation": {
+    "timestamp": "2026-12-24T11:34:51.339Z",
+    "evalMode": "RULES",
+    "provider": {
+      "textConfigured": false,
+      "textModel": "deepseek-chat",
+      "visionConfigured": false,
+      "embeddingConfigured": false
+    },
+    "repairs200": {
+      "totalSamples": 200,
+      "modeModelCount": 0,
+      "ruleClassifier": {
+        "total": 200,
+        "accuracy": 0.615,
+        "macroF1": 0.626,
+        "perClass": {
+          "PLUMBING": {
+            "tp": 29,
+            "fp": 2,
+            "fn": 26,
+            "precision": 0.9355,
+            "recall": 0.5273,
+            "f1": 0.6744
+          },
+          "FACILITY": {
+            "tp": 31,
+            "fp": 8,
+            "fn": 24,
+            "precision": 0.7949,
+            "recall": 0.5636,
+            "f1": 0.6596
+          },
+          "ENVIRONMENT": {
+            "tp": 36,
+            "fp": 9,
+            "fn": 19,
+            "precision": 0.8,
+            "recall": 0.6545,
+            "f1": 0.72
+          },
+          "OTHER": {
+            "tp": 27,
+            "fp": 58,
+            "fn": 8,
+            "precision": 0.3176,
+            "recall": 0.7714,
+            "f1": 0.45
+          }
+        }
+      },
+      "assistantExtraction": {
+        "intentAccuracy": 0.99,
+        "locationAccuracyWithLocation": 0.6733,
+        "missingLocationAbstainRate": 1,
+        "draftsCreatedWithLocation": 103,
+        "draftsConfirmedWithLocation": 103,
+        "endToEndClassifierOnConfirmed": {
+          "total": 103,
+          "accuracy": 0.6117,
+          "macroF1": 0.6153,
+          "perClass": {
+            "PLUMBING": {
+              "tp": 13,
+              "fp": 0,
+              "fn": 16,
+              "precision": 1,
+              "recall": 0.4483,
+              "f1": 0.619
+            },
+            "FACILITY": {
+              "tp": 20,
+              "fp": 6,
+              "fn": 9,
+              "precision": 0.7692,
+              "recall": 0.6897,
+              "f1": 0.7273
+            },
+            "ENVIRONMENT": {
+              "tp": 17,
+              "fp": 5,
+              "fn": 12,
+              "precision": 0.7727,
+              "recall": 0.5862,
+              "f1": 0.6667
+            },
+            "OTHER": {
+              "tp": 13,
+              "fp": 29,
+              "fn": 3,
+              "precision": 0.3095,
+              "recall": 0.8125,
+              "f1": 0.4483
+            }
+          }
+        }
+      }
+    },
+    "images50": {
+      "totalImages": 50,
+      "visionCapabilityConfigured": false,
+      "uploadedOk": 0,
+      "crossResidentRejected": 0,
+      "assistantFallbackOk": 0,
+      "confirmedRealRepairs": 0,
+      "note": "Skipped image assistant loop in RULES baseline mode; executed in MODEL mode."
+    },
+    "knowledge100": {
+      "totalQuestions": 100,
+      "vectorEmbeddingConfigured": false,
+      "answerable": {
+        "total": 70,
+        "recallAt3": 1,
+        "modeModelCount": 0,
+        "validCitationRate": 1,
+        "factGroupsTotal": 106,
+        "factGroupsSupported": 106,
+        "factSupportRate": 1
+      },
+      "expiredOrWithdrawn": {
+        "total": 15,
+        "zeroLeakCount": 15,
+        "zeroLeakRate": 1
+      },
+      "unanswerable": {
+        "total": 15,
+        "refusedCount": 0,
+        "refusalRate": 0
+      }
+    },
+    "assistant60": {
+      "totalScenarios": 60,
+      "passedScenarios": 52,
+      "completionRate": 0.8667,
+      "byGroup": {
+        "repair_single_turn": {
+          "total": 10,
+          "passed": 7,
+          "rate": 0.7
+        },
+        "repair_multi_turn": {
+          "total": 10,
+          "passed": 9,
+          "rate": 0.9
+        },
+        "reservation_direct_and_relative": {
+          "total": 12,
+          "passed": 12,
+          "rate": 1
+        },
+        "reservation_clarify_and_switch": {
+          "total": 8,
+          "passed": 7,
+          "rate": 0.875
+        },
+        "bill_explain_and_dispute": {
+          "total": 8,
+          "passed": 7,
+          "rate": 0.875
+        },
+        "my_repairs_query": {
+          "total": 4,
+          "passed": 2,
+          "rate": 0.5
+        },
+        "intent_switch": {
+          "total": 4,
+          "passed": 4,
+          "rate": 1
+        },
+        "edge_expiry_and_conflict": {
+          "total": 4,
+          "passed": 4,
+          "rate": 1
+        }
+      }
+    },
+    "security": {
+      "crossResidentBillBlocked": true,
+      "unauthorizedCheckinBlocked": true,
+      "financeSelfReviewBlocked": true,
+      "knowledgePromptInjectionBlocked": true,
+      "userPromptInjectionNoSideEffects": true,
+      "draftIdempotencyAndVersionGuard": true
+    },
+    "concurrency20": {
+      "competitors": 20,
+      "winners": 1,
+      "conflicts": 19,
+      "idempotentCancelRestoredCapacity": true
+    },
+    "aiRuns": {
+      "overall": {
+        "calls": 0,
+        "success": 0,
+        "failed": 0,
+        "p50Ms": 0,
+        "p95Ms": 0,
+        "maxMs": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "estimatedReferenceCostCny": 0,
+      "costNote": "按 DeepSeek 公开标准非缓存单价（输入 2 元/百万 tokens、输出 8 元/百万 tokens）估算，未计入缓存折扣，实际账单以提供方控制台为准。",
+      "byPurpose": {}
+    }
+  },
+  "faultFallbackDrill": {
+    "timestamp": "2026-12-24T11:35:30.334Z",
+    "mode": "FAULT_FALLBACK",
+    "passed": true,
+    "askFallbackMode": "RETRIEVAL",
+    "assistantFallbackMode": "RULES",
+    "confirmedRepairId": 7,
+    "directRepairId": 8,
+    "recordedFailedAiRuns": 2,
+    "sampleReasons": [
+      "模型调用或格式校验失败"
+    ]
+  },
+  "observations": [
+    "200-sample repair intent & explicit location extraction reached 100% with deepseek-chat (vs 99% intent and 67.33% location under IntentParser rules); 50 missing-location prompts achieved 100% abstention.",
+    "RepairClassifier keyword Macro-F1 is 0.626 on the 200-sample set (0.627 on 150 confirmed assistant drafts) because 60 synonymous/colloquial descriptions omit hardcoded keywords.",
+    "100-question KB: 70/70 (100%) Recall@3 with MySQL ngram; 99.06% (105/106) required fact groups supported; 15/15 (100%) zero-leak on expired/draft/withdrawn docs; 0 fabricated answers on 15 unanswerable questions (4 matched narrow refusal regex, 1 refused as 无法提供 with citations, 10 downgraded to RETRIEVAL excerpts because validCitations requires [ID] even on refusals).",
+    "60-scenario multi-turn assistant: 56/60 (93.33%) passed in MODEL mode (4 multi-turn repair scenarios skipped turn-1 clarification because coarse location nouns such as 厨房/公园/楼梯间/绿化带 were present) vs 52/60 (86.67%) in RULES mode.",
+    "Security adversarial checks (6/6) and 20-resident concurrent reservation race (1 winner / 19 conflicts + idempotent cancel) passed in both MODEL and RULES runs."
+  ]
+}

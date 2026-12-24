@@ -60,7 +60,7 @@ test('社区问答展示检索来源并可展开原文', async ({ page }) => {
   await login(page, 'resident');
   await page.goto('/assistant');
   await page.getByRole('button', { name: '如何提交报修？' }).click();
-  await expect(page.getByText('知识库检索结果', { exact: true })).toBeVisible();
+  await expect(page.getByText(/^(知识库检索结果|模型建议)$/)).toBeVisible({ timeout: 35000 });
   await page.locator('.answer-sources button').first().click();
   await expect(page.getByRole('dialog', { name: '参考资料原文' })).toBeVisible();
   const source = page.getByRole('dialog', { name: '参考资料原文' });

@@ -27,6 +27,7 @@ class ModelGatewayTest {
     private String content = "{\"intent\":\"KNOWLEDGE\",\"params\":{}}";
     private boolean retryFormat;
     private long delay;
+    private tools.jackson.databind.JsonNode lastRequestBody;
 
     @BeforeEach
     void setup() throws Exception {
@@ -46,6 +47,7 @@ class ModelGatewayTest {
                 exchange -> {
                     calls.incrementAndGet();
                     var body = json.readTree(exchange.getRequestBody().readAllBytes());
+                    lastRequestBody = body;
                     if (delay > 0)
                         try {
                             Thread.sleep(delay);
@@ -81,9 +83,27 @@ class ModelGatewayTest {
     }
 
     private ModelGateway gateway(String key, long timeout) {
+        return gateway(key, timeout, false);
+    }
+
+    private ModelGateway gateway(String key, long timeout, boolean disableThinking) {
         String url = "http://127.0.0.1:" + server.getAddress().getPort();
         return new ModelGateway(
-                db, tx, true, url, "fixture", key, url, "", "", url, "", "", timeout, 20);
+                db,
+                tx,
+                true,
+                url,
+                "fixture",
+                key,
+                url,
+                "",
+                "",
+                url,
+                "",
+                "",
+                timeout,
+                20,
+                disableThinking);
     }
 
     @Test
@@ -126,5 +146,20 @@ class ModelGatewayTest {
         assertThat(result.success()).isFalse();
         assertThat(result.reason()).contains("超时");
         assertThat(result.content()).isEmpty();
+    }
+
+    @Test
+    void disableThinkingFlagIsSentOnlyWhenConfigured() {
+        var defaultResult =
+                gateway("fixture-key", 1000, false)
+                        .generate("TEST", "instructions", "question", List.of(), true);
+        assertThat(defaultResult.success()).isTrue();
+        assertThat(lastRequestBody.has("enable_thinking")).isFalse();
+
+        var disabledResult =
+                gateway("fixture-key", 1000, true)
+                        .generate("TEST", "instructions", "question", List.of(), true);
+        assertThat(disabledResult.success()).isTrue();
+        assertThat(lastRequestBody.path("enable_thinking").asBoolean()).isFalse();
     }
 }

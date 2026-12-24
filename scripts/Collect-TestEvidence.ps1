@@ -1,7 +1,8 @@
 [CmdletBinding()]
 param(
     [string]$ReportsDirectory = 'backend/target/surefire-reports',
-    [string]$OutputFile = 'docs/evidence/backend-v1.3-2026-09-06.json',
+    [string]$OutputFile = 'docs/evidence/backend-v2.0.json',
+    [string]$Stage = 'v2.0.0',
     [string]$BuildLog = ''
 )
 
@@ -74,7 +75,7 @@ if (Get-Command git -ErrorAction SilentlyContinue) {
 $environment = @($environments | ForEach-Object { $_ | ConvertTo-Json -Compress } | Select-Object -Unique | ForEach-Object { $_ | ConvertFrom-Json })
 $evidence = [ordered]@{
     schemaVersion = 1
-    stage = 'v1.3.0'
+    stage = $Stage
     collectedAt = [DateTimeOffset]::Now.ToString('o')
     source = 'Latest retained Surefire TEST-*.xml files; reports may originate from different invocations.'
     collector = 'scripts/Collect-TestEvidence.ps1'

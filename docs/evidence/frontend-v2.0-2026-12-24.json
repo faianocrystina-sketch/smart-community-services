@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "generatedAt": "2026-12-24T11:57:22.507Z",
+  "commit": "db9eab0693cf888aa63c88ec4e9c0e7206f6a9c8",
+  "unit": {
+    "suites": 11,
+    "passed": 20,
+    "failed": 0,
+    "total": 20,
+    "success": true,
+    "rawReport": "output/acceptance/frontend-vitest-v2.0.json",
+    "rawReportSha256": "76a9871094bb25e99a65a8d24475986b04b609cd17ea24eee9e6fb84ce62914d"
+  },
+  "sourceValidation": {
+    "typecheckCommand": "npm --prefix frontend run typecheck",
+    "typecheck": "passed",
+    "buildCommand": "npm --prefix frontend run build",
+    "productionBuild": "passed",
+    "distIndexHtmlSha256": "25d31e1bd2868311ca61356fe1d68fa69ef9d59d17a325086943af672337a4d5",
+    "distAssetCount": 278
+  }
+}
